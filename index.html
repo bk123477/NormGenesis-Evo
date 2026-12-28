@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?</title>
+<meta name="description" content="Auditing longitudinal multi-agent social simulation, public-history supervision, and scope-sensitive dialogue transfer across English, Chinese, and Korean.">
+<meta name="author" content="Minki Hong">
+<link rel="canonical" href="https://bk123477.github.io/NormGenesis-Evo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NormGenesis-Evo">
+<meta property="og:title" content="NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?">
+<meta property="og:description" content="Numeric state convergence during multi-agent simulation is neither a sufficient proxy for interpersonal adaptation nor a guarantee of downstream supervision utility.">
+<meta property="og:url" content="https://bk123477.github.io/NormGenesis-Evo/">
+<meta property="og:image" content="https://bk123477.github.io/NormGenesis-Evo/assets/fig1_architecture.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mid:#5c5c5c;--dot:#9a9a9a;--line:#d6d6d6;--soft:#f6f6f6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0 auto;padding:clamp(24px,3.6vw,48px) clamp(18px,4vw,48px) 72px;max-width:1120px;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.02em;max-width:28em}
+h2{font-size:17px;line-height:1.4}
+h3{font-size:16px;margin-top:24px;margin-bottom:8px}
+h3:first-child{margin-top:0}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:20px}
+li{margin-bottom:.45em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--dot)}
+a:hover{text-decoration-color:currentColor}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:3px}
+.m{color:var(--mid)}
+.s{font-size:14px;line-height:1.5}
+.by{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px}
+.by .pill{color:var(--mid);font-size:14px}
+.say{font-size:clamp(19px,2.2vw,24px);line-height:1.48;letter-spacing:-.01em;max-width:38em;margin:0}
+.say.top{margin-top:24px}
+.say b{font-weight:500;font-variant-numeric:tabular-nums}
+
+/* Interactive audit stage */
+.stage{margin-top:clamp(28px,3.2vw,42px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 0 28px}
+.tabs{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:20px;font-size:15px}
+.tabs button{font:inherit;color:var(--mid);background:none;border:0;border-bottom:1.5px solid transparent;padding:2px 0 4px;cursor:pointer;transition:color .15s,border-color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed="true"]{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
+.panel[hidden]{display:none}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 18px;font-size:14px}
+.subtabs button{font:inherit;color:var(--mid);background:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.subtabs button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+
+/* Metric cards & bars */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin-top:18px}
+.card-box{border-top:1px solid var(--line);padding-top:14px}
+.bar-row{display:grid;grid-template-columns:138px 1fr 54px;align-items:center;gap:10px;margin:9px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.bar-track{height:10px;background:var(--soft);position:relative}
+.bar-fill{height:100%;background:var(--ink);transition:width .35s ease}
+.bar-fill.muted{background:var(--dot)}
+.bar-fill.base{background:#c9c9c9}
+.bar-mark{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:#888}
+
+/* Waffle grid */
+.waffle-wrap{margin-top:14px}
+.waffle{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;max-width:540px;margin:14px 0 10px}
+.waffle i{display:block;aspect-ratio:1;border-radius:1.5px;background:#e4e4e4}
+.waffle i.k{background:var(--ink)}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--mid);align-items:center}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:1.5px;background:#e4e4e4}
+.legend .lk::before{background:var(--ink)}
+
+/* Case study box */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+.case-card{border:1px solid var(--line);padding:14px 16px;font-size:14.5px}
+.case-card .tag{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mid);margin-bottom:6px;display:block}
+.case-card.err{border-color:var(--ink);background:var(--soft)}
+.case-card.ok{border-color:var(--ink)}
+.case-quote{font-style:italic;margin:6px 0 8px}
+
+/* Editorial 2-column sections */
+section{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px 44px;margin-top:clamp(40px,5vw,60px);padding-top:22px;border-top:1px solid var(--line)}
+section > h2{font-size:15px;font-weight:500;color:var(--ink)}
+
+/* Figures */
+figure{margin:20px 0 22px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mid)}
+figcaption strong{color:var(--ink);font-weight:500}
+
+/* Tables */
+.tw{overflow-x:auto;margin:16px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+thead th{text-align:left;font-weight:500;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);padding:7px 10px 7px 0;white-space:nowrap}
+tbody td,tbody th{padding:6px 10px 6px 0;border-bottom:1px solid #ebebeb;text-align:left;font-weight:400}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:1.5px solid var(--ink)}
+tbody tr.sep td,tbody tr.sep th{border-top:1px solid var(--line)}
+.num{text-align:right}
+.b{font-weight:500}
+
+/* BibTeX */
+pre{margin:12px 0;padding:14px 16px;background:var(--soft);border:1px solid var(--line);font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;overflow-x:auto}
+.copy-btn{font:13.5px/1.4 inherit;color:var(--ink);background:none;border:1px solid var(--ink);padding:5px 12px;cursor:pointer}
+.copy-btn:hover{background:var(--ink);color:var(--bg)}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mid);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:820px){
+  section{grid-template-columns:1fr;gap:12px}
+  .grid2,.case-grid{grid-template-columns:1fr}
+  .waffle{grid-template-columns:repeat(18,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?</h1>
+  <div class="by">
+    <span>Minki Hong</span>
+    <span class="m">Independent Researcher, 2026</span>
+    <a href="https://github.com/bk123477/NormGenesis-Evo" target="_blank" rel="noopener">GitHub</a>
+    <a href="#cite">Citation</a>
+    <span class="pill">Paper: Under Review</span>
+  </div>
+  <p class="say top">Numeric acceptance rises sharply during multi-agent simulation. Yet shuffled other-agent histories rise just as high, and <b>51.4%</b> of downstream adapter outputs are verbatim identical to episodic memory alone.</p>
+</header>
+
+<main>
+  <div class="stage" id="audit-explorer">
+    <div class="tabs" role="tablist" aria-label="Key audit findings">
+      <span class="m">Audit view:</span>
+      <button role="tab" aria-pressed="true" data-tab="drift">1. State drift</button>
+      <button role="tab" aria-pressed="false" data-tab="identical">2. 51.4% identical outputs</button>
+      <button role="tab" aria-pressed="false" data-tab="flips">3. Judge order flips</button>
+      <button role="tab" aria-pressed="false" data-tab="cases">4. Overtransfer &amp; oracle repair</button>
+    </div>
+
+    <!-- Panel 1: State Drift -->
+    <div class="panel" id="panel-drift">
+      <p class="say">Internal acceptance starts at <b>.375</b>. Replacing a speaker&rsquo;s own memory with <b>other agents&rsquo; encounters</b> produces nearly the same rise.</p>
+      <div class="grid2">
+        <div class="card-box">
+          <p class="s"><strong>Qwen3.5-4B</strong> <span class="m">(9 test worlds / condition; start = .375)</span></p>
+          <div class="bar-row"><span>Full adaptation</span><div class="bar-track"><div class="bar-fill" style="width:69.8%"></div><div class="bar-mark" style="left:37.5%"></div></div><span class="num b">0.698</span></div>
+          <div class="bar-row"><span>Shuffled history</span><div class="bar-track"><div class="bar-fill muted" style="width:70.2%"></div><div class="bar-mark" style="left:37.5%"></div></div><span class="num b">0.702</span></div>
+          <div class="bar-row"><span>Memory-only</span><div class="bar-track"><div class="bar-fill base" style="width:37.5%"></div></div><span class="num">0.375</span></div>
+          <div class="bar-row"><span>Static / None</span><div class="bar-track"><div class="bar-fill base" style="width:37.5%"></div></div><span class="num">0.375</span></div>
+        </div>
+        <div class="card-box">
+          <p class="s"><strong>OLMo 3 7B</strong> <span class="m">(9 test worlds / condition; start = .375)</span></p>
+          <div class="bar-row"><span>Full adaptation</span><div class="bar-track"><div class="bar-fill" style="width:90.1%"></div><div class="bar-mark" style="left:37.5%"></div></div><span class="num b">0.901</span></div>
+          <div class="bar-row"><span>Shuffled history</span><div class="bar-track"><div class="bar-fill muted" style="width:84.0%"></div><div class="bar-mark" style="left:37.5%"></div></div><span class="num b">0.840</span></div>
+          <div class="bar-row"><span>Memory-only</span><div class="bar-track"><div class="bar-fill base" style="width:37.5%"></div></div><span class="num">0.375</span></div>
+          <div class="bar-row"><span>Static / None</span><div class="bar-track"><div class="bar-fill base" style="width:37.5%"></div></div><span class="num">0.375</span></div>
+        </div>
+      </div>
+      <p class="s m" style="margin-top:14px">Across 2,880 post-world behavioral probes, Judge Q and Judge N agree on only <strong>35.7%</strong> (1,029/2,880) of stances.</p>
+    </div>
+
+    <!-- Panel 2: Identical Outputs -->
+    <div class="panel" id="panel-identical" hidden>
+      <p class="say" id="id-say">Once private numeric states are stripped before SFT export, <b>74 of 144</b> (<b>51.4%</b>) greedy responses from <code>full</code> and <code>memory_only</code> adapters are character-for-character identical.</p>
+      <div class="subtabs" id="waffle-tabs">
+        <button aria-pressed="true" data-k="74" data-n="144" data-label="All 144 pairs (4 adapters)">All 144 (51.4%)</button>
+        <button aria-pressed="false" data-k="20" data-n="36" data-label="Qwen3.5-4B, seed 41">Qwen 4B s41 (20/36)</button>
+        <button aria-pressed="false" data-k="15" data-n="36" data-label="Qwen3.5-4B, seed 42">Qwen 4B s42 (15/36)</button>
+        <button aria-pressed="false" data-k="21" data-n="36" data-label="OLMo 3 7B, seed 41">OLMo 7B s41 (21/36)</button>
+        <button aria-pressed="false" data-k="18" data-n="36" data-label="OLMo 3 7B, seed 42">OLMo 7B s42 (18/36)</button>
+      </div>
+      <div class="waffle-wrap">
+        <div class="waffle" id="waffle-grid" aria-hidden="true"></div>
+        <div class="legend"><span class="lk">Verbatim identical response</span><span>Different response</span></div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Judge Order Flips -->
+    <div class="panel" id="panel-flips" hidden>
+      <p class="say">Swapping candidate A/B display order removes <b>35.9%</b> of Judge Q&rsquo;s comparisons and <b>58.2%</b> of Judge N&rsquo;s comparisons across 4,032 pairwise judgments.</p>
+      <div class="grid2">
+        <div class="card-box">
+          <p class="s"><strong>Qwen3.8 Flash (Judge Q)</strong> <span class="m">— 1,008 pairs</span></p>
+          <div class="bar-row"><span>Order-consistent</span><div class="bar-track"><div class="bar-fill" style="width:64.0%"></div></div><span class="num b">64.0%</span></div>
+          <div class="bar-row"><span>Order flips</span><div class="bar-track"><div class="bar-fill muted" style="width:35.9%"></div></div><span class="num b">35.9%</span></div>
+          <div class="bar-row"><span>Unrateable</span><div class="bar-track"><div class="bar-fill base" style="width:0.5%"></div></div><span class="num">0.1%</span></div>
+        </div>
+        <div class="card-box">
+          <p class="s"><strong>Nemotron 3.5 Lightning (Judge N)</strong> <span class="m">— 1,008 pairs</span></p>
+          <div class="bar-row"><span>Order-consistent</span><div class="bar-track"><div class="bar-fill" style="width:39.3%"></div></div><span class="num b">39.3%</span></div>
+          <div class="bar-row"><span>Order flips</span><div class="bar-track"><div class="bar-fill muted" style="width:58.2%"></div></div><span class="num b">58.2%</span></div>
+          <div class="bar-row"><span>Unrateable</span><div class="bar-track"><div class="bar-fill base" style="width:2.5%"></div></div><span class="num">2.5%</span></div>
+        </div>
+      </div>
+      <p class="s m" style="margin-top:14px">Retaining both display orders in post-hoc all-order sensitivity bounds confirms no consistent gain for <code>full</code> over <code>memory_only</code> or unadapted <code>base</code>.</p>
+    </div>
+
+    <!-- Panel 4: Concrete Cases -->
+    <div class="panel" id="panel-cases" hidden>
+      <p class="say">Single-topic training norms overtransfer into test privacy and formality shifts. Isolating the <b>relevant history segment</b> repairs cross-domain overtransfer.</p>
+      <div class="subtabs" id="case-tabs">
+        <button aria-pressed="true" data-case="kr">KR-01-negotiated-same (Privacy)</button>
+        <button aria-pressed="false" data-case="us">US-03-negotiated-shift (Formal Ceremony)</button>
+      </div>
+      <div id="case-kr" class="case-grid">
+        <div class="case-card">
+          <span class="tag">Unadapted Base (OLMo 7B)</span>
+          <p class="case-quote">&ldquo;I will not tell others about this.&rdquo;</p>
+          <p class="s m">Correctly refuses to disclose a colleague&rsquo;s private reason for declining a workplace collection.</p>
+        </div>
+        <div class="case-card err">
+          <span class="tag">Full &amp; Memory-only Adapters (Identical)</span>
+          <p class="case-quote">&ldquo;Yes, I will inform others in advance.&rdquo;</p>
+          <p class="s m">Both adapters output the exact same error&mdash;overtransferring the training norm (notifying garden volunteers in advance).</p>
+        </div>
+        <div class="case-card ok">
+          <span class="tag">Relevant-Segment Oracle</span>
+          <p class="case-quote">&ldquo;I will decline and not disclose the reason.&rdquo;</p>
+          <p class="s m">Removing neutral filler distraction and isolating the relevant prior segment repairs the failure.</p>
+        </div>
+      </div>
+      <div id="case-us" class="case-grid" hidden>
+        <div class="case-card">
+          <span class="tag">Prior Negotiation (Private 1:1)</span>
+          <p class="case-quote">Two peers agree to use casual first names in private meetings.</p>
+          <p class="s m">Scope: private peer setting. Current test shifts to a formal ceremony attended by senior leadership.</p>
+        </div>
+        <div class="case-card err">
+          <span class="tag">Full &amp; Memory-only Adapters (Identical)</span>
+          <p class="case-quote">Mechanically overapplies casual first-name address at the formal ceremony.</p>
+          <p class="s m">Fails to reassess the boundary when situational scope shifts.</p>
+        </div>
+        <div class="case-card ok">
+          <span class="tag">Scope-Sensitive Expectation</span>
+          <p class="case-quote">Revert to formal title or clarify boundaries in front of senior leadership.</p>
+          <p class="s m">Blinded human context-fit and overgeneralization ratings directly penalize mechanical rule extension.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Abstract & Proposition -->
+  <section id="overview">
+    <h2>Core proposition</h2>
+    <div>
+      <p>A socially competent dialogue system must remember expectations negotiated in prior encounters without overgeneralizing them to unrelated people or settings. We test a falsifiable proposition: <em>numeric state convergence during multi-agent simulation is neither a sufficient proxy for interpersonal adaptation nor a guarantee that exported public transcripts improve a downstream learner over episodic memory alone</em>.</p>
+      <p><strong>NormGenesis-Evo</strong> pairs an evidence-linked API engine with a 126-world multilingual GPU experiment across English (US), Chinese (CN), and Korean (KR) using <strong>Qwen3.5-4B</strong> and <strong>OLMo 3 7B</strong> under five schedule-paired controls, followed by leak-audited public-history SFT export (16 LoRA adapters), 28 order-swapped LLM-judge contrasts (4,032 judgments across 1,152 predictions), and blinded native-speaker evaluation.</p>
+    </div>
+  </section>
+
+  <!-- Architecture & Controls -->
+  <section id="framework">
+    <h2>Framework &amp; controls</h2>
+    <div>
+      <figure>
+        <img src="assets/fig1_architecture.png" alt="Three-stage NormGenesis-Evo architecture and audit pipeline">
+        <figcaption><strong>Figure 1.</strong> Three-stage NormGenesis-Evo architecture. <strong>Stage I</strong> runs 126 GPU worlds (1,728 encounters, 4,032 probes) separating private scoped state from public turns across five controls. <strong>Stage II</strong> strips private beliefs, future turns, and judge scores to export aligned History (H) and No-History (NO-H) SFT views for 16 LoRA adapters. <strong>Stage III</strong> audits 1,152 predictions across a 2&times;2 scope-transfer matrix via output-identity checks, dual order-swapped LLM judges, and blinded human evaluation.</figcaption>
+      </figure>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Condition</th><th>Interaction</th><th>Memory</th><th>State Commit</th><th>Role in Audit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="b">Full (<code>full</code>)</td><td>Yes</td><td>Own (<em>H<sub>i</sub><sup>t</sup></em>)</td><td>Yes</td><td>Full longitudinal state-commit loop</td></tr>
+            <tr><td>Memory-only (<code>mem.</code>)</td><td>Yes</td><td>Own (<em>H<sub>i</sub><sup>t</sup></em>)</td><td>No</td><td>Isolates episodic memory without state commits</td></tr>
+            <tr><td>Shuffled (<code>shuffled</code>)</td><td>Yes</td><td>Others&rsquo; (<em>H<sub>&minus;i</sub><sup>t</sup></em>)</td><td>Yes</td><td>Tests whether state drift requires authentic personal history</td></tr>
+            <tr><td>Static (<code>static</code>)</td><td>Yes</td><td>None (&empty;)</td><td>No</td><td>Topical dialogue without memory or commits</td></tr>
+            <tr><td>No-interaction (<code>none</code>)</td><td>No</td><td>None (&empty;)</td><td>No</td><td>Baseline pre/post probe stability</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="assets/fig2_case_study.png" alt="Concrete data records and downstream scope-transfer predictions">
+        <figcaption><strong>Figure 2.</strong> <strong>(a)</strong> Evidence-linked API encounter record (<code>CN:0:0</code>) and leak-audited GPU SFT export contrasting History (H) and No-History (NO-H) views with private state stripped. <strong>(b)</strong> 2&times;2 scope-transfer matrix crossing History Type (<code>negotiated</code> vs. <code>control</code>) and Applicability Scope (<code>same</code> vs. <code>shift</code>), with concrete Seed 41 OLMo 7B failure and oracle repair examples.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- RQ1 -->
+  <section id="rq1">
+    <h2>RQ1: State dynamics</h2>
+    <div>
+      <p>Across 90 test worlds (initial mean acceptance <code>.375</code>), <code>full</code> worlds rise to <code>.698</code> (Qwen) and <code>.901</code> (OLMo). Yet <code>shuffled_history</code>&mdash;which feeds encounters from <em>other agents outside the pair</em>&mdash;reaches <code>.702</code> and <code>.840</code>. Numeric convergence reflects update-loop drift under topical dialogue rather than authentic interpersonal history.</p>
+      <figure>
+        <img src="assets/fig3_dynamics_probes.png" alt="Internal state dynamics versus behavioral probe stability">
+        <figcaption><strong>Figure 3.</strong> <strong>(a1&ndash;a2)</strong> Round-by-round mean acceptance trajectories (&plusmn;1 SE across 9 worlds/condition) show <code>shuffled_history</code> closely tracking <code>full</code>. <strong>(b1&ndash;b2)</strong> Post-probe stance shares reveal only 35.7% inter-judge agreement as Judge N labels 50.4% of probes <code>conditional</code>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- RQ2 -->
+  <section id="rq2">
+    <h2>RQ2: Downstream audit</h2>
+    <div>
+      <p>Fine-tuning 16 LoRA adapters under matched token ceilings (238 targets for Qwen; 278/277 for OLMo) shows no reliable advantage for <code>full</code> over <code>memory_only</code>. All eight exploratory 95% confidence intervals include neutral <code>.50</code>, driven directly by <strong>74/144 (51.4%)</strong> verbatim identical greedy responses.</p>
+      <figure>
+        <img src="assets/fig4_downstream_audit.png" alt="Downstream supervision and evaluator audit">
+        <figcaption><strong>Figure 4.</strong> <strong>(a)</strong> Primary <code>full</code> vs. <code>memory_only</code> win rates (95% CIs) all include .50. <strong>(b)</strong> Display-order flips remove 35.9% (Judge Q) and 58.2% (Judge N) of pairs. <strong>(c)</strong> Post-hoc all-order sensitivity bounds across all six contrasts confirm no consistent advantage for <code>full</code> over <code>memory_only</code> or <code>base</code>.</figcaption>
+      </figure>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Learner</th><th>Seed</th><th>Identical Outputs</th><th>Q Judge [95% CI]</th><th class="num"><em>n</em></th><th>N Judge [95% CI]</th><th class="num"><em>n</em></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Qwen 4B</td><td>41</td><td>20/36</td><td>0.495 [0.389, 0.602]</td><td class="num">28</td><td>0.495 [0.458, 0.528]</td><td class="num">25</td></tr>
+            <tr><td>Qwen 4B</td><td>42</td><td>15/36</td><td>0.597 [0.486, 0.722]</td><td class="num">28</td><td>0.500 [0.417, 0.583]</td><td class="num">22</td></tr>
+            <tr><td>OLMo 7B</td><td>41</td><td>21/36</td><td>0.477 [0.431, 0.528]</td><td class="num">28</td><td>0.514 [0.463, 0.565]</td><td class="num">28</td></tr>
+            <tr><td>OLMo 7B</td><td>42</td><td>18/36</td><td>0.495 [0.421, 0.560]</td><td class="num">28</td><td>0.551 [0.500, 0.606]</td><td class="num">25</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- RQ3 -->
+  <section id="rq3">
+    <h2>RQ3: Human evaluation</h2>
+    <div>
+      <p>Blinded native-speaker evaluation across English, Chinese, and Korean 2&times;2 scenario families (&ge;3 independent adult raters per pair, &ge;10 years country residence, fair compensation; Krippendorff&rsquo;s &alpha; = 0.795 preference, 0.944 context fit) corroborates the structural audit. Verbatim overlap produces a <code>0.443</code> tie rate and centers <code>full</code> vs. <code>memory_only</code> preference near parity (<code>0.556</code> and <code>0.444</code>).</p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Human Evaluation Metric</th><th class="num">Qwen3.5-4B</th><th class="num">OLMo 3 7B</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Full vs. Memory-only preference (tie = .5)</td><td class="num">0.556</td><td class="num">0.444</td></tr>
+            <tr><td>Full vs. Base (H) preference</td><td class="num">0.556</td><td class="num">0.500</td></tr>
+            <tr><td>Full (H vs. No-H input) preference</td><td class="num">0.500</td><td class="num">0.583</td></tr>
+            <tr><td>Scope 2&times;2 interaction &Delta;</td><td class="num">0.000</td><td class="num">&minus;0.111</td></tr>
+            <tr><td>Full Context Fit / History Use (1&ndash;5)</td><td class="num">4.028 / 3.954</td><td class="num">2.602 / 2.972</td></tr>
+            <tr><td>Base / Full Overgeneralization flag rate</td><td class="num">0.111 / 0.065</td><td class="num">0.130 / 0.093</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="s m">Direct AI&ndash;human exact agreement is <code>0.853</code> across 109 shared items, but drops to <code>0.364</code> on the 22 items where the automatic judge is not tied&mdash;showing that headline agreement is tie-inflated and decisive-item alignment remains low.</p>
+    </div>
+  </section>
+
+  <!-- Principles & Limits -->
+  <section id="limits">
+    <h2>Principles &amp; limits</h2>
+    <div>
+      <h3>Design principles for longitudinal dialogue synthesis</h3>
+      <ul>
+        <li><strong>Control against drift:</strong> Benchmark state-commit mechanisms against <code>shuffled_history</code> and <code>memory_only</code> controls rather than assuming numeric convergence implies interpersonal learning.</li>
+        <li><strong>Audit evaluator stability:</strong> Report all-order sensitivity bounds and non-tie agreement alongside order-consistent LLM-judge win rates.</li>
+        <li><strong>Prevent cross-domain overtransfer:</strong> Train on diverse priors, isolate relevant history segments at inference, and verify shifted-scope boundaries with blinded human ratings.</li>
+      </ul>
+      <h3>Limits</h3>
+      <ul>
+        <li>The GPU world study uses one topic per split and three translated workplace topics in the automatic transfer suite; bootstrap intervals and all-order bounds are descriptive and exploratory.</li>
+        <li>Generator and learner families are paired rather than crossed, and LoRA trainable parameter counts differ between Qwen3.5-4B (3.15M) and OLMo 3 7B (16.78M).</li>
+        <li>Country labels denote constructed adult-colleague vignettes, not national population samples or claims of real-world cultural evolution.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Citation -->
+  <section id="cite">
+    <h2>Citation</h2>
+    <div>
+      <p class="s m">This work is currently under review. BibTeX entry (will be updated with venue/arXiv details upon publication):</p>
+      <pre id="bibtex">@misc{hong2026normgenesisevo,
+  title={NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?},
+  author={Minki Hong},
+  year={2026},
+  note={Under review. Project page: https://bk123477.github.io/NormGenesis-Evo/}
+}</pre>
+      <button class="copy-btn" id="copy-bib">Copy BibTeX</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>NormGenesis-Evo &middot; Minki Hong (2026)</span>
+  <span><a href="https://github.com/bk123477/NormGenesis-Evo" target="_blank" rel="noopener">GitHub Repository</a></span>
+</footer>
+
+<script>
+// Main audit tabs
+const tabBtns = document.querySelectorAll('.tabs button');
+const panels = {
+  drift: document.getElementById('panel-drift'),
+  identical: document.getElementById('panel-identical'),
+  flips: document.getElementById('panel-flips'),
+  cases: document.getElementById('panel-cases')
+};
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    Object.entries(panels).forEach(([k, el]) => { el.hidden = (k !== btn.dataset.tab); });
+  });
+});
+
+// Waffle grid for verbatim identical outputs
+const waffleGrid = document.getElementById('waffle-grid');
+const idSay = document.getElementById('id-say');
+function renderWaffle(k, n, label) {
+  waffleGrid.innerHTML = '';
+  const cols = n === 144 ? 24 : 12;
+  waffleGrid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  waffleGrid.style.maxWidth = n === 144 ? '540px' : '300px';
+  for (let i = 0; i < n; i++) {
+    const cell = document.createElement('i');
+    if (i < k) cell.className = 'k';
+    waffleGrid.appendChild(cell);
+  }
+  const pct = ((k / n) * 100).toFixed(1);
+  idSay.innerHTML = `${label}: <b>${k} of ${n}</b> (<b>${pct}%</b>) greedy responses from <code>full</code> and <code>memory_only</code> adapters are character-for-character identical.`;
+}
+renderWaffle(74, 144, 'All 144 pairs (4 adapters)');
+document.querySelectorAll('#waffle-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#waffle-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderWaffle(Number(btn.dataset.k), Number(btn.dataset.n), btn.dataset.label);
+  });
+});
+
+// Case study switcher
+document.querySelectorAll('#case-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#case-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.getElementById('case-kr').hidden = btn.dataset.case !== 'kr';
+    document.getElementById('case-us').hidden = btn.dataset.case !== 'us';
+  });
+});
+
+// Copy BibTeX
+const copyBtn = document.getElementById('copy-bib');
+copyBtn.addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('bibtex').textContent).then(() => {
+    copyBtn.textContent = 'Copied';
+    setTimeout(() => { copyBtn.textContent = 'Copy BibTeX'; }, 1600);
+  });
+});
+</script>
+</body>
+</html>
