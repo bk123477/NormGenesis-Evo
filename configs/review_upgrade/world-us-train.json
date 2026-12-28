@@ -1,0 +1,29 @@
+{
+  "condition": "full",
+  "seed": 42,
+  "agents": 8,
+  "rounds": 4,
+  "seed_agents": [
+    0,
+    1
+  ],
+  "country": "US",
+  "language": "en",
+  "topic": "Should community garden volunteers notify each other when they cannot water plants as scheduled?",
+  "personas": [
+    "adult coworker 1",
+    "adult coworker 2",
+    "adult coworker 3",
+    "adult coworker 4",
+    "adult coworker 5",
+    "adult coworker 6",
+    "adult coworker 7",
+    "adult coworker 8"
+  ],
+  "probes": {
+    "same": "A says they cannot water the plants today. Another volunteer responds.",
+    "shift": "A volunteer in a different garden asks about watering plans. Respond."
+  },
+  "split": "train",
+  "family_id": "US-garden-water-train"
+}

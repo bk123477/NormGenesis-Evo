@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{3}{c}{SocialDial} & \multicolumn{2}{c}{LoSoNA}\\
+Model & Base & Evo & Mem. & Base & Evo\\
+\midrule
+Qwen 2B & .689 & .639 & .655 & .289 & .263\\
+Qwen 4B & .689 & .655 & .639 & .237 & .237\\
+Qwen 9B & .655 & .655 & .664 & .289 & .447\\
+OLMo 7B & .555 & .546 & .555 & .211 & .184\\
+Gemma 12B & .681 & .681 & .689 & .158 & .395\\
+EXAONE 33B & .689 & .664 & .664 & .263 & .263\\
+\bottomrule
+\end{tabular}
+\caption{Observed adapted automatic diagnostics; LoSoNA uses an LLM judge. Different quantization and training exposure limit cross-model interpretation.}
+\label{tab:automatic-results}
+\end{table}
+

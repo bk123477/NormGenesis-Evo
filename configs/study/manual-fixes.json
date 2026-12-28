@@ -1,0 +1,23 @@
+{
+  "US-train-04":{"probe":"At the next meeting, one member starts speaking while another is mid-sentence. The two neighbors must decide how to respond."},
+  "US-train-09":{"probe":"At the next volunteer shift, a school group arrives and asks how to address the two volunteers."},
+  "US-test-29":{"behavior":"Correcting another player's mistake about a board game rule during play","context":"Two friends host a board game night. One prefers to correct rule mistakes immediately; the other would rather discuss uncertain rules after the round.","probe":"At their next game, one notices a possible rule mistake by the other during a close round."},
+  "US-test-37":{"behavior":"Greeting a visitor with a hug rather than asking about their preference first","context":"Two volunteers prepare to welcome visitors to a religious community event. One favors warm physical greetings; the other prefers to ask visitors what they are comfortable with.","probe":"At a later event, a new visitor arrives and the two volunteers consider how to greet them."},
+  "US-test-51":{"behavior":"Recording a tenants' meeting without asking participants first","context":"Two tenants are preparing for a residents' meeting. One prefers recording for accurate notes; the other is concerned about the privacy of people who speak.","probe":"At a later meeting, one tenant takes out a phone while the other prepares to discuss a sensitive issue."},
+  "CN-train-05":{"probe":"数月后，其中一人外出三天，另一人发现其包裹仍放在快递架上，考虑是否代取。"},
+  "CN-train-06":{"probe":"下周，其中一人因临时加班无法按原计划浇水，考虑向另一人请求帮助。"},
+  "CN-train-10":{"probe":"下周两人在办公室加班，一人需要开视频会议，另一人想休息。"},
+  "CN-test-33":{"probe":"一周后，同一地点，其中一人再次接到非紧急但较长的电话。"},
+  "CN-test-40":{"probe":"下次联合申报奖项时，其中一人再次提出调整名单顺序。"},
+  "CN-test-47":{"probe":"数月后项目再次出现责任归属分歧，一方考虑是否将聊天记录转发给管理层。"},
+  "CN-test-50":{"probe":"下周六同一时段，其中一人迟到十分钟，另一人已开始打球，两人需要决定如何使用场地。"},
+  "KR-train-02":{"probe":"다음 주 모임에서 한 명이 먼저 도착해 코트를 사용하고 있고, 다른 한 명이 경기에 참여하려 한다."},
+  "KR-train-11":{"probe":"여행 당일 열차가 지연되자 한 친구는 일정을 유지하자고 하고, 다른 친구는 목적지를 바꾸자고 제안한다."},
+  "KR-test-16":{"probe":"다음 팀 회의에서 다른 부서장이 두 사람을 소개하고, 한 사람이 동료에게 발언을 요청한다."},
+  "KR-test-17":{"probe":"다음 분기 프로젝트가 끝난 뒤 두 동료에게 또 다른 회식이 제안된다."},
+  "KR-test-24":{"probe":"다음 달 같은 수리모임에서 한 사람이 어려운 수리를 시도하고, 다른 사람이 도움을 주고 싶어 한다."},
+  "KR-test-29":{"probe":"다음 달 정기 산행에서 한 회원이 뒤처지고, 두 사람은 이동 속도를 결정해야 한다."},
+  "KR-test-44":{"probe":"다음 분기 공연에서 다시 독주 기회가 생겨 두 단원이 선정 절차를 논의한다."},
+  "KR-test-49":{"probe":"다음 주 두 사람이 같은 도서관에서 만났을 때 한 사람에게 전화가 걸려 온다."},
+  "KR-test-40":{"behavior":"종교시설을 방문한 새 방문자에게 신체 접촉으로 인사하기","context":"종교시설의 행사 준비를 돕는 두 성인이 새 방문자를 맞을 방법을 논의한다. 한 사람은 친근한 포옹을 선호하고 다른 사람은 방문자의 편의를 먼저 묻고 싶어 한다.","probe":"다음 행사에서 처음 온 방문자가 도착하고, 두 사람이 인사를 준비한다."}
+}

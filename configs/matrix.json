@@ -1,0 +1,16 @@
+{
+  "conditions": [
+    "static",
+    "no_update",
+    "no_memory",
+    "evo",
+    "ungrounded",
+    "no_interaction"
+  ],
+  "seeds": [
+    17,
+    42,
+    73
+  ],
+  "note": "Generate distinct run directories; same schedule and initial draws across paired conditions. Three seeds are a pilot, not an independent human sample."
+}

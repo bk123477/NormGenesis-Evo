@@ -1,0 +1,17 @@
+\begin{table*}[t]\centering\small
+\begin{tabular}{llcc}\toprule
+Learner & Left-hand system/comparison & Q judge & N judge\\\midrule
+Qwen 4B & Full vs memory & 0.538--0.552 & 0.465--0.493 \\
+Qwen 4B & History training & 0.465--0.472 & 0.448--0.524 \\
+Qwen 4B & History input & 0.476--0.476 & 0.472--0.535 \\
+Qwen 4B & Full vs retrieval & 0.493--0.493 & 0.417--0.500 \\
+Qwen 4B & Full vs oracle & 0.587--0.587 & 0.500--0.576 \\
+Qwen 4B & Full vs base & 0.472--0.472 & 0.438--0.438 \\
+OLMo 7B & Full vs memory & 0.486--0.486 & 0.507--0.549 \\
+OLMo 7B & History training & 0.451--0.458 & 0.451--0.500 \\
+OLMo 7B & History input & 0.538--0.538 & 0.340--0.472 \\
+OLMo 7B & Full vs retrieval & 0.528--0.528 & 0.323--0.510 \\
+OLMo 7B & Full vs oracle & 0.444--0.444 & 0.458--0.590 \\
+OLMo 7B & Full vs base & 0.389--0.389 & 0.389--0.444 \\
+\bottomrule\end{tabular}
+\caption{Post-hoc all-order sensitivity bounds. Both display-order scores are averaged; an unrateable vote ranges from 0 to 1. These are missing-vote bounds, not confidence intervals. The estimand averages seeds within country/topic, countries within topic, then the three shared topics. Most contrasts use two seeds; full versus base uses seed 41. Training/input rows compare full-history against the corresponding removal.}\label{tab:order-sensitivity}\end{table*}

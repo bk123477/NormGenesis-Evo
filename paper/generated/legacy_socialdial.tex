@@ -1,0 +1,14 @@
+\begin{table*}[t]\centering\small\begin{tabular}{lrrrrrr}\toprule
+Source & Qwen 2B & Qwen 4B & Qwen 9B & OLMo 7B & Gemma 12B & EXAONE 33B\\\midrule
+Base & 0.689 & 0.689 & 0.655 & 0.555 & 0.681 & 0.689 \\
+Evo & 0.639 & 0.655 & 0.655 & 0.546 & 0.681 & 0.664 \\
+Memory & 0.655 & 0.639 & 0.664 & 0.555 & 0.689 & 0.664 \\
+No-history training & 0.664 & 0.664 & 0.647 & 0.546 & 0.697 & 0.672 \\
+Context-free & 0.714 & 0.664 & 0.689 & 0.529 & -- & -- \\
+State-only & 0.639 & 0.681 & 0.664 & 0.546 & -- & -- \\
+Static & 0.630 & 0.664 & 0.647 & 0.546 & -- & -- \\
+NormGenesis & 0.647 & 0.664 & 0.664 & 0.555 & -- & -- \\
+NormDial & 0.630 & 0.647 & 0.689 & 0.521 & -- & -- \\
+SODA & 0.647 & 0.639 & 0.681 & 0.588 & -- & -- \\
+\bottomrule\end{tabular}
+\caption{All available earlier API-data SocialDial accuracy scores on 119 Chinese items. External names identify training corpora, not reproduced end-to-end methods. A dash means unrun. Full/Memory targets, language eligibility, training exposure, and quantization differ.}\label{tab:legacy-sources}\end{table*}

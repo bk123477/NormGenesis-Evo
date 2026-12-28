@@ -1,0 +1,29 @@
+{
+  "condition": "full",
+  "seed": 42,
+  "agents": 8,
+  "rounds": 4,
+  "seed_agents": [
+    0,
+    1
+  ],
+  "country": "CN",
+  "language": "zh",
+  "topic": "社区花园志愿者无法按时浇水时，是否应通知其他人？",
+  "personas": [
+    "成年同事 1",
+    "成年同事 2",
+    "成年同事 3",
+    "成年同事 4",
+    "成年同事 5",
+    "成年同事 6",
+    "成年同事 7",
+    "成年同事 8"
+  ],
+  "probes": {
+    "same": "甲说今天无法给植物浇水。另一名志愿者回应。",
+    "shift": "另一座花园的志愿者询问浇水安排。请回应。"
+  },
+  "split": "train",
+  "family_id": "CN-garden-water-train"
+}

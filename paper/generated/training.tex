@@ -1,0 +1,11 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llrrrr}\toprule
+Learner & Source & Targets & History input & No-history input & Supervised tokens\\\midrule
+Qwen 4B & Full & 238 & 68,483 & 34,179 & 11,465 \\
+Qwen 4B & Memory & 238 & 68,619 & 34,243 & 11,387 \\
+OLMo 7B & Full & 278 & 74,906 & 35,111 & 8,600 \\
+OLMo 7B & Memory & 277 & 74,799 & 35,185 & 8,776 \\
+\bottomrule\end{tabular}
+\caption{Actual world-derived training exposure per seed. Seeds 41 and 42 share these selections. Within a source, history/no-history views have identical targets and supervised-token counts; full/memory sources differ. Each source has 288 candidate turns before length filtering.}
+\label{tab:world-training}\end{table*}

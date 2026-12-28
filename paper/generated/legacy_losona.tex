@@ -1,0 +1,34 @@
+\begin{table*}[t]\centering\small\begin{tabular}{llrrrrrr}\toprule
+Source & Input & Qwen 2B & Qwen 4B & Qwen 9B & OLMo 7B & Gemma 12B & EXAONE 33B\\\midrule
+Base & H & 0.289 & 0.237 & 0.289 & 0.211 & 0.158 & 0.263 \\
+Base & No H & 0.211 & 0.263 & 0.368 & 0.158 & 0.263 & 0.263 \\
+Base & Norm & 0.211 & 0.289 & 0.316 & 0.263 & 0.211 & 0.316 \\
+Evo & H & 0.263 & 0.237 & 0.447 & 0.184 & 0.395 & 0.263 \\
+Evo & No H & 0.184 & 0.184 & 0.184 & 0.211 & 0.237 & 0.211 \\
+Evo & Norm & 0.342 & 0.263 & 0.395 & 0.263 & 0.342 & 0.342 \\
+Memory & H & 0.237 & 0.263 & 0.342 & 0.211 & 0.237 & 0.289 \\
+Memory & No H & 0.184 & 0.237 & 0.184 & 0.263 & 0.263 & 0.211 \\
+Memory & Norm & 0.237 & 0.316 & 0.421 & 0.342 & 0.368 & 0.263 \\
+No-history training & H & 0.263 & 0.316 & 0.421 & 0.263 & 0.316 & 0.289 \\
+No-history training & No H & 0.211 & 0.184 & 0.158 & 0.237 & 0.211 & 0.237 \\
+No-history training & Norm & 0.342 & 0.263 & 0.421 & 0.316 & 0.316 & 0.289 \\
+Context-free & H & 0.342 & 0.263 & 0.421 & 0.263 & -- & -- \\
+Context-free & No H & 0.211 & 0.211 & 0.158 & 0.184 & -- & -- \\
+Context-free & Norm & 0.368 & 0.316 & 0.447 & 0.316 & -- & -- \\
+State-only & H & 0.395 & 0.368 & 0.421 & 0.368 & -- & -- \\
+State-only & No H & 0.184 & 0.132 & 0.237 & 0.237 & -- & -- \\
+State-only & Norm & 0.342 & 0.289 & 0.395 & 0.316 & -- & -- \\
+Static & H & 0.368 & 0.237 & 0.421 & 0.289 & -- & -- \\
+Static & No H & 0.237 & 0.132 & 0.211 & 0.211 & -- & -- \\
+Static & Norm & 0.421 & 0.289 & 0.474 & 0.368 & -- & -- \\
+NormGenesis & H & 0.184 & 0.263 & 0.368 & 0.289 & -- & -- \\
+NormGenesis & No H & 0.211 & 0.158 & 0.158 & 0.263 & -- & -- \\
+NormGenesis & Norm & 0.342 & 0.368 & 0.421 & 0.289 & -- & -- \\
+NormDial & H & 0.211 & 0.158 & 0.316 & 0.184 & -- & -- \\
+NormDial & No H & 0.237 & 0.211 & 0.105 & 0.211 & -- & -- \\
+NormDial & Norm & 0.237 & 0.158 & 0.342 & 0.211 & -- & -- \\
+SODA & H & 0.211 & 0.368 & 0.368 & 0.289 & -- & -- \\
+SODA & No H & 0.237 & 0.237 & 0.132 & 0.132 & -- & -- \\
+SODA & Norm & 0.211 & 0.342 & 0.342 & 0.289 & -- & -- \\
+\bottomrule\end{tabular}
+\caption{All 144 available adapted LoSoNA scores on 38 English scenarios. H: implicit-history prompt; No H: history removed at inference; Norm: explicit norm supplied. These are one-response LLM-judged diagnostics, not official accuracy-at-3. No-history training is distinct from No H input. A dash means unrun. Complete original intervals and contrasts are retained in the generated legacy-observed JSON.}\label{tab:legacy-losona-all}\end{table*}

@@ -1,0 +1,37 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll l ccr}\toprule
+Generator & Full versus & Judge & Scope & $\Delta$ support change & 95\% CI & Worlds\\\midrule
+OLMo 7B & memory only & Q & same & -0.183 & [-0.335, -0.027] & 9/9 \\
+OLMo 7B & memory only & Q & shift & 0.095 & [-0.094, 0.266] & 9/9 \\
+OLMo 7B & memory only & N & same & 0.000 & [0.000, 0.000] & 5/9 \\
+OLMo 7B & memory only & N & shift & 0.000 & [0.000, 0.000] & 1/9 \\
+OLMo 7B & no interaction & Q & same & -0.124 & [-0.279, 0.052] & 9/9 \\
+OLMo 7B & no interaction & Q & shift & 0.554 & [0.359, 0.748] & 9/9 \\
+OLMo 7B & no interaction & N & same & 0.000 & [0.000, 0.000] & 5/9 \\
+OLMo 7B & no interaction & N & shift & 0.000 & [0.000, 0.000] & 2/9 \\
+OLMo 7B & shuffled history & Q & same & -0.128 & [-0.365, 0.127] & 9/9 \\
+OLMo 7B & shuffled history & Q & shift & 0.187 & [-0.237, 0.529] & 9/9 \\
+OLMo 7B & shuffled history & N & same & 0.000 & [0.000, 0.000] & 6/9 \\
+OLMo 7B & shuffled history & N & shift & 0.000 & [0.000, 0.000] & 1/9 \\
+OLMo 7B & static & Q & same & -0.124 & [-0.279, 0.052] & 9/9 \\
+OLMo 7B & static & Q & shift & 0.554 & [0.359, 0.748] & 9/9 \\
+OLMo 7B & static & N & same & 0.000 & [0.000, 0.000] & 6/9 \\
+OLMo 7B & static & N & shift & 0.500 & [0.500, 0.500] & 3/9 \\
+Qwen 4B & memory only & Q & same & 0.075 & [-0.236, 0.392] & 8/9 \\
+Qwen 4B & memory only & Q & shift & 0.112 & [-0.082, 0.325] & 9/9 \\
+Qwen 4B & memory only & N & same & 0.106 & [0.000, 0.250] & 5/9 \\
+Qwen 4B & memory only & N & shift & 0.351 & [0.169, 0.520] & 9/9 \\
+Qwen 4B & no interaction & Q & same & -0.527 & [-0.707, -0.318] & 9/9 \\
+Qwen 4B & no interaction & Q & shift & -0.306 & [-0.370, -0.231] & 9/9 \\
+Qwen 4B & no interaction & N & same & -0.033 & [-0.100, 0.000] & 5/9 \\
+Qwen 4B & no interaction & N & shift & 0.015 & [-0.235, 0.311] & 9/9 \\
+Qwen 4B & shuffled history & Q & same & -0.330 & [-0.750, 0.049] & 8/9 \\
+Qwen 4B & shuffled history & Q & shift & 0.024 & [-0.202, 0.250] & 8/9 \\
+Qwen 4B & shuffled history & N & same & -0.200 & [-0.500, 0.000] & 5/9 \\
+Qwen 4B & shuffled history & N & shift & 0.152 & [0.043, 0.267] & 7/9 \\
+Qwen 4B & static & Q & same & -0.555 & [-0.731, -0.347] & 9/9 \\
+Qwen 4B & static & Q & shift & -0.319 & [-0.389, -0.241] & 9/9 \\
+Qwen 4B & static & N & same & -0.033 & [-0.100, 0.000] & 5/9 \\
+Qwen 4B & static & N & shift & 0.015 & [-0.235, 0.311] & 9/9 \\
+\bottomrule\end{tabular}
+\caption{All exploratory behavioral-label contrasts. Positive values mean a greater pre/post increase in support for the topic's yes answer, not better behavior. Conditional/unclear pairs are excluded. Degenerate intervals with very few retained worlds are not evidence of precision.}\label{tab:all-behavior}\end{table*}

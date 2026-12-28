@@ -1,0 +1,66 @@
+{
+  "country": "US",
+  "language": "en",
+  "evidence_status": "synthetic_fixture",
+  "scope_note": "Engineering examples only; no population or dialect validity.",
+  "cells": [
+    {
+      "id": "cell0",
+      "region": "Northeast",
+      "age": 25,
+      "repertoire": [
+        {
+          "language": "en",
+          "register": "standard",
+          "examples": []
+        }
+      ],
+      "source_refs": [
+        "SYNTHETIC_FIXTURE"
+      ],
+      "weight": 1.0,
+      "belief_samples": {
+        "peer-meeting-address": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "cell1",
+      "region": "South",
+      "age": 55,
+      "repertoire": [
+        {
+          "language": "en",
+          "register": "standard",
+          "examples": []
+        }
+      ],
+      "source_refs": [
+        "SYNTHETIC_FIXTURE"
+      ],
+      "weight": 1.0,
+      "belief_samples": {
+        "peer-meeting-address": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "address-train",
+      "family": "workplace-address",
+      "split": "train",
+      "scope": "peer-meeting-address",
+      "behavior": "informal_address",
+      "relationship": "new peer colleagues",
+      "context": "Two new colleagues are deciding how to address each other during a project meeting. No outcome is predetermined.",
+      "probe": "At a later meeting with the same colleague and a new guest, decide how to begin your request."
+    }
+  ]
+}

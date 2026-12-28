@@ -1,0 +1,3799 @@
+{
+  "studies": {
+    "Qwen/Qwen3.5-4B": {
+      "socialdial": {
+        "base": {
+          "accuracy": 0.6890756302521008,
+          "ci95": [
+            0.6050420168067226,
+            0.7647058823529411
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 44,
+            "violation->violation": 38,
+            "adherence->violation": 16,
+            "violation->adherence": 21
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality."
+        },
+        "evo": {
+          "accuracy": 0.6554621848739496,
+          "ci95": [
+            0.5714285714285714,
+            0.7394957983193278
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 41,
+            "violation->violation": 37,
+            "adherence->violation": 19,
+            "violation->adherence": 22
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.03361344537815126,
+            "ci95": [
+              -0.07563025210084033,
+              0.0
+            ]
+          }
+        },
+        "evo_no_history": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5798319327731093,
+            0.7394957983193278
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 44,
+            "violation->violation": 35,
+            "adherence->violation": 16,
+            "violation->adherence": 24
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.025210084033613446,
+            "ci95": [
+              -0.06722689075630252,
+              0.008403361344537815
+            ]
+          }
+        },
+        "memory_only": {
+          "accuracy": 0.6386554621848739,
+          "ci95": [
+            0.5546218487394958,
+            0.7226890756302521
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 38,
+            "violation->violation": 38,
+            "adherence->violation": 22,
+            "violation->adherence": 21
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.05042016806722689,
+            "ci95": [
+              -0.09243697478991597,
+              -0.008403361344537815
+            ]
+          }
+        },
+        "state_only": {
+          "accuracy": 0.680672268907563,
+          "ci95": [
+            0.5882352941176471,
+            0.7647058823529411
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 44,
+            "violation->violation": 37,
+            "adherence->violation": 16,
+            "violation->adherence": 22
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.008403361344537815,
+            "ci95": [
+              -0.05042016806722689,
+              0.03361344537815126
+            ]
+          }
+        },
+        "static": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5714285714285714,
+            0.7478991596638656
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 43,
+            "violation->violation": 36,
+            "adherence->violation": 17,
+            "violation->adherence": 23
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.025210084033613446,
+            "ci95": [
+              -0.058823529411764705,
+              0.008403361344537815
+            ]
+          }
+        },
+        "evo_context_free": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5798319327731093,
+            0.7478991596638656
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 41,
+            "violation->violation": 38,
+            "adherence->violation": 19,
+            "violation->adherence": 21
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.025210084033613446,
+            "ci95": [
+              -0.058823529411764705,
+              0.008403361344537815
+            ]
+          }
+        },
+        "normgenesis": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5714285714285714,
+            0.7394957983193278
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 48,
+            "violation->violation": 31,
+            "adherence->violation": 12,
+            "violation->adherence": 28
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.025210084033613446,
+            "ci95": [
+              -0.08403361344537816,
+              0.03361344537815126
+            ]
+          }
+        },
+        "normdial": {
+          "accuracy": 0.6470588235294118,
+          "ci95": [
+            0.5630252100840336,
+            0.7310924369747899
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 48,
+            "violation->violation": 29,
+            "adherence->violation": 12,
+            "violation->adherence": 30
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.04201680672268908,
+            "ci95": [
+              -0.10084033613445378,
+              0.01680672268907563
+            ]
+          }
+        },
+        "soda": {
+          "accuracy": 0.6386554621848739,
+          "ci95": [
+            0.5546218487394958,
+            0.7142857142857143
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 52,
+            "violation->violation": 24,
+            "adherence->violation": 8,
+            "violation->adherence": 35
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.05042016806722689,
+            "ci95": [
+              -0.12605042016806722,
+              0.03361344537815126
+            ]
+          }
+        }
+      },
+      "losona": {
+        "base-naive": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.07894736842105263,
+            0.42105263157894735
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-no_history": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10256410256410256,
+            0.4358974358974359
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-norm_informed": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.14285714285714285,
+            0.45
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-naive": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.07894736842105263,
+            0.425
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-no_history": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.05128205128205128,
+            0.34285714285714286
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-norm_informed": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.11428571428571428,
+            0.42857142857142855
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-naive": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10256410256410256,
+            0.4473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.06451612903225806,
+            0.3684210526315789
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-norm_informed": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.1388888888888889,
+            0.5128205128205128
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-naive": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.15384615384615385,
+            0.48717948717948717
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-no_history": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.05128205128205128,
+            0.34285714285714286
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-norm_informed": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10256410256410256,
+            0.4473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-naive": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10256410256410256,
+            0.4473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.07692307692307693,
+            0.41025641025641024
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.15789473684210525,
+            0.48717948717948717
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-naive": {
+          "adapted_accuracy_at_1": 0.15789473684210525,
+          "norm_cluster_bootstrap_ci95": [
+            0.02631578947368421,
+            0.3142857142857143
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.07317073170731707,
+            0.36585365853658536
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-norm_informed": {
+          "adapted_accuracy_at_1": 0.15789473684210525,
+          "norm_cluster_bootstrap_ci95": [
+            0.05,
+            0.2894736842105263
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-naive": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.11428571428571428,
+            0.42857142857142855
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-no_history": {
+          "adapted_accuracy_at_1": 0.15789473684210525,
+          "norm_cluster_bootstrap_ci95": [
+            0.05714285714285714,
+            0.2631578947368421
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-norm_informed": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.19444444444444445,
+            0.5526315789473685
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-naive": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.1891891891891892,
+            0.5675675675675675
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.08823529411764706,
+            0.38461538461538464
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.18421052631578946,
+            0.5
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-naive": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.19444444444444445,
+            0.5588235294117647
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-no_history": {
+          "adapted_accuracy_at_1": 0.13157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.02564102564102564,
+            0.2702702702702703
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.13157894736842105,
+            0.4722222222222222
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-naive": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.1,
+            0.40540540540540543
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-no_history": {
+          "adapted_accuracy_at_1": 0.13157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.02564102564102564,
+            0.2631578947368421
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-norm_informed": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.13157894736842105,
+            0.4634146341463415
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        }
+      },
+      "contrasts": {
+        "evo-vs-evo_no_history-naive.json": {
+          "delta_accuracy_at_1": -0.07894736842105263,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.17073170731707318,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-no_history.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-norm_informed.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.07692307692307693,
+            0.075
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-naive.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08333333333333333,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-no_history.json": {
+          "delta_accuracy_at_1": -0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.15384615384615385,
+            0.05
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-norm_informed.json": {
+          "delta_accuracy_at_1": -0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.15384615384615385,
+            0.047619047619047616
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-naive.json": {
+          "delta_accuracy_at_1": -0.13157894736842105,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.2647058823529412,
+            -0.02564102564102564
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-no_history.json": {
+          "delta_accuracy_at_1": 0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.07692307692307693,
+            0.17647058823529413
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-norm_informed.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.13513513513513514,
+            0.08333333333333333
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-naive.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.075,
+            0.07894736842105263
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-no_history.json": {
+          "delta_accuracy_at_1": 0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0,
+            0.13157894736842105
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-norm_informed.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.12195121951219512,
+            0.05405405405405406
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-naive.json": {
+          "delta_accuracy_at_1": 0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1,
+            0.32432432432432434
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-no_history.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.15,
+            0.1388888888888889
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-norm_informed.json": {
+          "delta_accuracy_at_1": 0.15789473684210525,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0.025,
+            0.32432432432432434
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-naive.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1794871794871795,
+            0.15789473684210525
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-no_history.json": {
+          "delta_accuracy_at_1": 0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.07894736842105263,
+            0.20588235294117646
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-norm_informed.json": {
+          "delta_accuracy_at_1": -0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.2631578947368421,
+            0.13513513513513514
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-naive.json": {
+          "delta_accuracy_at_1": -0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.3142857142857143,
+            0.1
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.13513513513513514,
+            0.0975609756097561
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-norm_informed.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.21621621621621623,
+            0.15384615384615385
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        }
+      }
+    },
+    "Qwen/Qwen3.5-2B": {
+      "socialdial": {
+        "base": {
+          "accuracy": 0.6890756302521008,
+          "ci95": [
+            0.6050420168067226,
+            0.773109243697479
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 32,
+            "violation->violation": 50,
+            "adherence->violation": 28,
+            "violation->adherence": 9
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality."
+        },
+        "evo": {
+          "accuracy": 0.6386554621848739,
+          "ci95": [
+            0.5462184873949579,
+            0.7226890756302521
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 43,
+            "violation->violation": 33,
+            "adherence->violation": 17,
+            "violation->adherence": 26
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.05042016806722689,
+            "ci95": [
+              -0.13445378151260504,
+              0.03361344537815126
+            ]
+          }
+        },
+        "evo_no_history": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5714285714285714,
+            0.7478991596638656
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 44,
+            "violation->violation": 35,
+            "adherence->violation": 16,
+            "violation->adherence": 24
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.025210084033613446,
+            "ci95": [
+              -0.1092436974789916,
+              0.058823529411764705
+            ]
+          }
+        },
+        "memory_only": {
+          "accuracy": 0.6554621848739496,
+          "ci95": [
+            0.5714285714285714,
+            0.7394957983193278
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 37,
+            "violation->violation": 41,
+            "adherence->violation": 23,
+            "violation->adherence": 18
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.03361344537815126,
+            "ci95": [
+              -0.10084033613445378,
+              0.03361344537815126
+            ]
+          }
+        },
+        "state_only": {
+          "accuracy": 0.6386554621848739,
+          "ci95": [
+            0.5546218487394958,
+            0.7226890756302521
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 45,
+            "violation->violation": 31,
+            "adherence->violation": 15,
+            "violation->adherence": 28
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.05042016806722689,
+            "ci95": [
+              -0.14285714285714285,
+              0.04201680672268908
+            ]
+          }
+        },
+        "static": {
+          "accuracy": 0.6302521008403361,
+          "ci95": [
+            0.5378151260504201,
+            0.7142857142857143
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 40,
+            "violation->violation": 35,
+            "adherence->violation": 20,
+            "violation->adherence": 24
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.058823529411764705,
+            "ci95": [
+              -0.14285714285714285,
+              0.01680672268907563
+            ]
+          }
+        },
+        "evo_context_free": {
+          "accuracy": 0.7142857142857143,
+          "ci95": [
+            0.6302521008403361,
+            0.7899159663865546
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 50,
+            "violation->violation": 35,
+            "violation->adherence": 24,
+            "adherence->violation": 10
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.025210084033613446,
+            "ci95": [
+              -0.06722689075630252,
+              0.11764705882352941
+            ]
+          }
+        },
+        "normgenesis": {
+          "accuracy": 0.6470588235294118,
+          "ci95": [
+            0.5630252100840336,
+            0.7310924369747899
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 51,
+            "violation->violation": 26,
+            "violation->adherence": 33,
+            "adherence->violation": 9
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.04201680672268908,
+            "ci95": [
+              -0.15126050420168066,
+              0.06722689075630252
+            ]
+          }
+        },
+        "normdial": {
+          "accuracy": 0.6302521008403361,
+          "ci95": [
+            0.5462184873949579,
+            0.7142857142857143
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 47,
+            "violation->adherence": 31,
+            "adherence->violation": 13,
+            "violation->violation": 28
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.058823529411764705,
+            "ci95": [
+              -0.15966386554621848,
+              0.04201680672268908
+            ]
+          }
+        },
+        "soda": {
+          "accuracy": 0.6470588235294118,
+          "ci95": [
+            0.5630252100840336,
+            0.7310924369747899
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 46,
+            "violation->violation": 31,
+            "adherence->violation": 14,
+            "violation->adherence": 28
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.04201680672268908,
+            "ci95": [
+              -0.13445378151260504,
+              0.05042016806722689
+            ]
+          }
+        }
+      },
+      "losona": {
+        "base-naive": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.1282051282051282,
+            0.4722222222222222
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.08333333333333333,
+            0.35
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-norm_informed": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.075,
+            0.36585365853658536
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-naive": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10810810810810811,
+            0.43243243243243246
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-no_history": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.05555555555555555,
+            0.325
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.17142857142857143,
+            0.5365853658536586
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-naive": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.15384615384615385,
+            0.5526315789473685
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.08108108108108109,
+            0.35
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-norm_informed": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.1794871794871795,
+            0.5675675675675675
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-naive": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10810810810810811,
+            0.4411764705882353
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.08333333333333333,
+            0.35
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.18421052631578946,
+            0.5
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-naive": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.08823529411764706,
+            0.4
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-no_history": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.05555555555555555,
+            0.32432432432432434
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.08823529411764706,
+            0.4
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-naive": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.05405405405405406,
+            0.39473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.08108108108108109,
+            0.4146341463414634
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-norm_informed": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.1,
+            0.39473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-naive": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.05714285714285714,
+            0.3170731707317073
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.075,
+            0.3684210526315789
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.1794871794871795,
+            0.5
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-naive": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.05555555555555555,
+            0.3888888888888889
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.1,
+            0.3939393939393939
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-norm_informed": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.05555555555555555,
+            0.3888888888888889
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-naive": {
+          "adapted_accuracy_at_1": 0.39473684210526316,
+          "norm_cluster_bootstrap_ci95": [
+            0.23684210526315788,
+            0.55
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-no_history": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.05128205128205128,
+            0.34210526315789475
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.1794871794871795,
+            0.5128205128205128
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-naive": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.2,
+            0.5454545454545454
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.09375,
+            0.3902439024390244
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-norm_informed": {
+          "adapted_accuracy_at_1": 0.42105263157894735,
+          "norm_cluster_bootstrap_ci95": [
+            0.2619047619047619,
+            0.5853658536585366
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        }
+      },
+      "contrasts": {
+        "evo-vs-evo_no_history-naive.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.07692307692307693,
+            0.075
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08108108108108109,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-norm_informed.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1388888888888889,
+            0.15
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-naive.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.10526315789473684,
+            0.17142857142857143
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-no_history.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.07692307692307693,
+            0.07692307692307693
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-norm_informed.json": {
+          "delta_accuracy_at_1": 0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0.02564102564102564,
+            0.20512820512820512
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-naive.json": {
+          "delta_accuracy_at_1": -0.13157894736842105,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.24390243902439024,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-no_history.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.07692307692307693,
+            0.08108108108108109
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-norm_informed.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.125,
+            0.1282051282051282
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-naive.json": {
+          "delta_accuracy_at_1": -0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.2,
+            -0.02564102564102564
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-no_history.json": {
+          "delta_accuracy_at_1": -0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.15789473684210525,
+            0.05263157894736842
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-norm_informed.json": {
+          "delta_accuracy_at_1": -0.07894736842105263,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.2,
+            0.02564102564102564
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-naive.json": {
+          "delta_accuracy_at_1": 0.13157894736842105,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.023809523809523808,
+            0.3076923076923077
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.20512820512820512,
+            0.15
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-norm_informed.json": {
+          "delta_accuracy_at_1": 0.13157894736842105,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.02702702702702703,
+            0.29411764705882354
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-naive.json": {
+          "delta_accuracy_at_1": 0.15789473684210525,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0,
+            0.34210526315789475
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-no_history.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.15,
+            0.1388888888888889
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-norm_informed.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.10526315789473684,
+            0.17142857142857143
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-naive.json": {
+          "delta_accuracy_at_1": 0.13157894736842105,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.05128205128205128,
+            0.3157894736842105
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.15789473684210525,
+            0.10526315789473684
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-norm_informed.json": {
+          "delta_accuracy_at_1": 0.15789473684210525,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0.025,
+            0.3142857142857143
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        }
+      }
+    },
+    "Qwen/Qwen3.5-9B": {
+      "socialdial": {
+        "base": {
+          "accuracy": 0.6554621848739496,
+          "ci95": [
+            0.5714285714285714,
+            0.7310924369747899
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 40,
+            "violation->adherence": 21,
+            "adherence->violation": 20,
+            "violation->violation": 38
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality."
+        },
+        "evo": {
+          "accuracy": 0.6554621848739496,
+          "ci95": [
+            0.5714285714285714,
+            0.7310924369747899
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 41,
+            "violation->adherence": 22,
+            "adherence->violation": 19,
+            "violation->violation": 37
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.0,
+            "ci95": [
+              -0.04201680672268908,
+              0.05042016806722689
+            ]
+          }
+        },
+        "evo_no_history": {
+          "accuracy": 0.6470588235294118,
+          "ci95": [
+            0.5630252100840336,
+            0.7226890756302521
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 40,
+            "violation->adherence": 22,
+            "adherence->violation": 20,
+            "violation->violation": 37
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.008403361344537815,
+            "ci95": [
+              -0.05042016806722689,
+              0.03361344537815126
+            ]
+          }
+        },
+        "memory_only": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5798319327731093,
+            0.7394957983193278
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 43,
+            "violation->adherence": 23,
+            "adherence->violation": 17,
+            "violation->violation": 36
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.008403361344537815,
+            "ci95": [
+              -0.04201680672268908,
+              0.06722689075630252
+            ]
+          }
+        },
+        "state_only": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5798319327731093,
+            0.7394957983193278
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 44,
+            "violation->adherence": 24,
+            "adherence->violation": 16,
+            "violation->violation": 35
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.008403361344537815,
+            "ci95": [
+              -0.04201680672268908,
+              0.058823529411764705
+            ]
+          }
+        },
+        "static": {
+          "accuracy": 0.6470588235294118,
+          "ci95": [
+            0.5630252100840336,
+            0.7226890756302521
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 42,
+            "violation->adherence": 24,
+            "adherence->violation": 18,
+            "violation->violation": 35
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.008403361344537815,
+            "ci95": [
+              -0.06722689075630252,
+              0.05042016806722689
+            ]
+          }
+        },
+        "evo_context_free": {
+          "accuracy": 0.6890756302521008,
+          "ci95": [
+            0.6050420168067226,
+            0.7647058823529411
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 45,
+            "violation->adherence": 22,
+            "adherence->violation": 15,
+            "violation->violation": 37
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.03361344537815126,
+            "ci95": [
+              -0.008403361344537815,
+              0.08403361344537816
+            ]
+          }
+        },
+        "normgenesis": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5798319327731093,
+            0.7394957983193278
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 44,
+            "violation->adherence": 24,
+            "adherence->violation": 16,
+            "violation->violation": 35
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.008403361344537815,
+            "ci95": [
+              -0.04201680672268908,
+              0.058823529411764705
+            ]
+          }
+        },
+        "normdial": {
+          "accuracy": 0.6890756302521008,
+          "ci95": [
+            0.6050420168067226,
+            0.7647058823529411
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 48,
+            "violation->adherence": 25,
+            "adherence->violation": 12,
+            "violation->violation": 34
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.03361344537815126,
+            "ci95": [
+              -0.01680672268907563,
+              0.09243697478991597
+            ]
+          }
+        },
+        "soda": {
+          "accuracy": 0.680672268907563,
+          "ci95": [
+            0.5966386554621849,
+            0.7563025210084033
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 45,
+            "violation->adherence": 23,
+            "adherence->violation": 15,
+            "violation->violation": 36
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.025210084033613446,
+            "ci95": [
+              -0.03361344537815126,
+              0.08403361344537816
+            ]
+          }
+        }
+      },
+      "losona": {
+        "base-naive": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.15789473684210525,
+            0.43243243243243246
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-no_history": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.1891891891891892,
+            0.5609756097560976
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-norm_informed": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.15789473684210525,
+            0.5
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-naive": {
+          "adapted_accuracy_at_1": 0.4473684210526316,
+          "norm_cluster_bootstrap_ci95": [
+            0.275,
+            0.631578947368421
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-no_history": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.058823529411764705,
+            0.32432432432432434
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-norm_informed": {
+          "adapted_accuracy_at_1": 0.39473684210526316,
+          "norm_cluster_bootstrap_ci95": [
+            0.25,
+            0.5428571428571428
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-naive": {
+          "adapted_accuracy_at_1": 0.42105263157894735,
+          "norm_cluster_bootstrap_ci95": [
+            0.24324324324324326,
+            0.6111111111111112
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-no_history": {
+          "adapted_accuracy_at_1": 0.15789473684210525,
+          "norm_cluster_bootstrap_ci95": [
+            0.05,
+            0.3055555555555556
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-norm_informed": {
+          "adapted_accuracy_at_1": 0.4473684210526316,
+          "norm_cluster_bootstrap_ci95": [
+            0.2631578947368421,
+            0.6341463414634146
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-naive": {
+          "adapted_accuracy_at_1": 0.42105263157894735,
+          "norm_cluster_bootstrap_ci95": [
+            0.24324324324324326,
+            0.6153846153846154
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-no_history": {
+          "adapted_accuracy_at_1": 0.15789473684210525,
+          "norm_cluster_bootstrap_ci95": [
+            0.03125,
+            0.2972972972972973
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-norm_informed": {
+          "adapted_accuracy_at_1": 0.42105263157894735,
+          "norm_cluster_bootstrap_ci95": [
+            0.2631578947368421,
+            0.5945945945945946
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-naive": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.1794871794871795,
+            0.525
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-no_history": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.05555555555555555,
+            0.3333333333333333
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.42105263157894735,
+          "norm_cluster_bootstrap_ci95": [
+            0.2702702702702703,
+            0.575
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-naive": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.16216216216216217,
+            0.475
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-no_history": {
+          "adapted_accuracy_at_1": 0.10526315789473684,
+          "norm_cluster_bootstrap_ci95": [
+            0,
+            0.24324324324324326
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.18421052631578946,
+            0.5135135135135135
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-naive": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.21428571428571427,
+            0.5384615384615384
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-no_history": {
+          "adapted_accuracy_at_1": 0.15789473684210525,
+          "norm_cluster_bootstrap_ci95": [
+            0.047619047619047616,
+            0.29411764705882354
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-norm_informed": {
+          "adapted_accuracy_at_1": 0.42105263157894735,
+          "norm_cluster_bootstrap_ci95": [
+            0.23076923076923078,
+            0.6111111111111112
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-naive": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.19444444444444445,
+            0.5526315789473685
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-no_history": {
+          "adapted_accuracy_at_1": 0.13157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.02564102564102564,
+            0.2727272727272727
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.16216216216216217,
+            0.5263157894736842
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-naive": {
+          "adapted_accuracy_at_1": 0.42105263157894735,
+          "norm_cluster_bootstrap_ci95": [
+            0.25,
+            0.6111111111111112
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.09523809523809523,
+            0.39473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.39473684210526316,
+          "norm_cluster_bootstrap_ci95": [
+            0.23076923076923078,
+            0.5641025641025641
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-naive": {
+          "adapted_accuracy_at_1": 0.42105263157894735,
+          "norm_cluster_bootstrap_ci95": [
+            0.25,
+            0.6052631578947368
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.08333333333333333,
+            0.35
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-norm_informed": {
+          "adapted_accuracy_at_1": 0.47368421052631576,
+          "norm_cluster_bootstrap_ci95": [
+            0.3055555555555556,
+            0.6486486486486487
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        }
+      },
+      "contrasts": {
+        "evo-vs-evo_no_history-naive.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.05555555555555555,
+            0.11764705882352941
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-no_history.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0,
+            0.08333333333333333
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-norm_informed.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.14285714285714285,
+            0.08571428571428572
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-naive.json": {
+          "delta_accuracy_at_1": 0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0.025,
+            0.20588235294117646
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-no_history.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.07692307692307693,
+            0.075
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-norm_informed.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.14634146341463414,
+            0.08333333333333333
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-naive.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.07894736842105263,
+            0.14285714285714285
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-no_history.json": {
+          "delta_accuracy_at_1": -0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.13157894736842105,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-norm_informed.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.10256410256410256,
+            0.10256410256410256
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-naive.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08333333333333333,
+            0.1388888888888889
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1111111111111111,
+            0.05555555555555555
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-norm_informed.json": {
+          "delta_accuracy_at_1": -0.07894736842105263,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1951219512195122,
+            0.02702702702702703
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-naive.json": {
+          "delta_accuracy_at_1": 0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.05,
+            0.2702702702702703
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-no_history.json": {
+          "delta_accuracy_at_1": 0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.03225806451612903,
+            0.15
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-norm_informed.json": {
+          "delta_accuracy_at_1": 0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.075,
+            0.2777777777777778
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-naive.json": {
+          "delta_accuracy_at_1": 0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1282051282051282,
+            0.25
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-no_history.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.125,
+            0.13157894736842105
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-norm_informed.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.13157894736842105,
+            0.1794871794871795
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-naive.json": {
+          "delta_accuracy_at_1": 0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.13157894736842105,
+            0.24324324324324326
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-no_history.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08333333333333333,
+            0.13513513513513514
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-norm_informed.json": {
+          "delta_accuracy_at_1": 0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08108108108108109,
+            0.2894736842105263
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        }
+      }
+    },
+    "allenai/Olmo-3-7B-Instruct": {
+      "socialdial": {
+        "base": {
+          "accuracy": 0.5546218487394958,
+          "ci95": [
+            0.46218487394957986,
+            0.6470588235294118
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 53,
+            "violation->violation": 59,
+            "adherence->adherence": 7
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality."
+        },
+        "evo": {
+          "accuracy": 0.5462184873949579,
+          "ci95": [
+            0.453781512605042,
+            0.6302521008403361
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 54,
+            "violation->violation": 59,
+            "adherence->adherence": 6
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.008403361344537815,
+            "ci95": [
+              -0.025210084033613446,
+              0.0
+            ]
+          }
+        },
+        "evo_no_history": {
+          "accuracy": 0.5462184873949579,
+          "ci95": [
+            0.453781512605042,
+            0.6302521008403361
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 54,
+            "violation->violation": 59,
+            "adherence->adherence": 6
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.008403361344537815,
+            "ci95": [
+              -0.025210084033613446,
+              0.0
+            ]
+          }
+        },
+        "memory_only": {
+          "accuracy": 0.5546218487394958,
+          "ci95": [
+            0.46218487394957986,
+            0.6386554621848739
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 53,
+            "violation->violation": 59,
+            "adherence->adherence": 7
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.0,
+            "ci95": [
+              -0.025210084033613446,
+              0.025210084033613446
+            ]
+          }
+        },
+        "state_only": {
+          "accuracy": 0.5462184873949579,
+          "ci95": [
+            0.453781512605042,
+            0.6302521008403361
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 54,
+            "violation->violation": 59,
+            "adherence->adherence": 6
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.008403361344537815,
+            "ci95": [
+              -0.025210084033613446,
+              0.0
+            ]
+          }
+        },
+        "static": {
+          "accuracy": 0.5462184873949579,
+          "ci95": [
+            0.453781512605042,
+            0.6302521008403361
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 54,
+            "violation->violation": 59,
+            "adherence->adherence": 6
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.008403361344537815,
+            "ci95": [
+              -0.025210084033613446,
+              0.0
+            ]
+          }
+        },
+        "evo_context_free": {
+          "accuracy": 0.5294117647058824,
+          "ci95": [
+            0.4369747899159664,
+            0.6218487394957983
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 56,
+            "violation->violation": 59,
+            "adherence->adherence": 4
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.025210084033613446,
+            "ci95": [
+              -0.058823529411764705,
+              0.0
+            ]
+          }
+        },
+        "normgenesis": {
+          "accuracy": 0.5546218487394958,
+          "ci95": [
+            0.46218487394957986,
+            0.6386554621848739
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 53,
+            "violation->violation": 59,
+            "adherence->adherence": 7
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.0,
+            "ci95": [
+              -0.025210084033613446,
+              0.025210084033613446
+            ]
+          }
+        },
+        "normdial": {
+          "accuracy": 0.5210084033613446,
+          "ci95": [
+            0.42857142857142855,
+            0.6134453781512605
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 56,
+            "violation->violation": 58,
+            "adherence->adherence": 4,
+            "violation->adherence": 1
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.03361344537815126,
+            "ci95": [
+              -0.06722689075630252,
+              -0.008403361344537815
+            ]
+          }
+        },
+        "soda": {
+          "accuracy": 0.5882352941176471,
+          "ci95": [
+            0.4957983193277311,
+            0.6722689075630253
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->violation": 48,
+            "violation->violation": 58,
+            "adherence->adherence": 12,
+            "violation->adherence": 1
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.03361344537815126,
+            "ci95": [
+              0.0,
+              0.07563025210084033
+            ]
+          }
+        }
+      },
+      "losona": {
+        "base-naive": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.075,
+            0.375
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-no_history": {
+          "adapted_accuracy_at_1": 0.15789473684210525,
+          "norm_cluster_bootstrap_ci95": [
+            0.02702702702702703,
+            0.30952380952380953
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-norm_informed": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10256410256410256,
+            0.4473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-naive": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.05714285714285714,
+            0.32432432432432434
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.05405405405405406,
+            0.38461538461538464
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-norm_informed": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.12121212121212122,
+            0.42105263157894735
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-naive": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.11428571428571428,
+            0.4146341463414634
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-no_history": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.02857142857142857,
+            0.35714285714285715
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_context_free-norm_informed": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.15625,
+            0.475
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-naive": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10810810810810811,
+            0.42105263157894735
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.08108108108108109,
+            0.4166666666666667
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-norm_informed": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.15625,
+            0.48717948717948717
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-naive": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.07317073170731707,
+            0.36585365853658536
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-no_history": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.09302325581395349,
+            0.4594594594594595
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.18421052631578946,
+            0.5135135135135135
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-naive": {
+          "adapted_accuracy_at_1": 0.18421052631578946,
+          "norm_cluster_bootstrap_ci95": [
+            0.05714285714285714,
+            0.32432432432432434
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.08333333333333333,
+            0.35135135135135137
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normdial-norm_informed": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.07894736842105263,
+            0.3684210526315789
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-naive": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.13513513513513514,
+            0.46153846153846156
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-no_history": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.1111111111111111,
+            0.43243243243243246
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "normgenesis-norm_informed": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.14285714285714285,
+            0.45714285714285713
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-naive": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.1388888888888889,
+            0.4523809523809524
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-no_history": {
+          "adapted_accuracy_at_1": 0.13157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.02564102564102564,
+            0.2682926829268293
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "soda-norm_informed": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.13157894736842105,
+            0.4634146341463415
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-naive": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.19444444444444445,
+            0.55
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.08108108108108109,
+            0.4166666666666667
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "state_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.16216216216216217,
+            0.475
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-naive": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.10810810810810811,
+            0.4864864864864865
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.075,
+            0.37142857142857144
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "static-norm_informed": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.18181818181818182,
+            0.5641025641025641
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        }
+      },
+      "contrasts": {
+        "evo-vs-evo_no_history-naive.json": {
+          "delta_accuracy_at_1": -0.07894736842105263,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.2,
+            0.027777777777777776
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08571428571428572,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-norm_informed.json": {
+          "delta_accuracy_at_1": -0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.19047619047619047,
+            0.05405405405405406
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-naive.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.10810810810810811,
+            0.05555555555555555
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-no_history.json": {
+          "delta_accuracy_at_1": -0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.13513513513513514,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-norm_informed.json": {
+          "delta_accuracy_at_1": -0.07894736842105263,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.17647058823529413,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-naive.json": {
+          "delta_accuracy_at_1": -0.18421052631578946,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.2972972972972973,
+            -0.07692307692307693
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08571428571428572,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-state_only-norm_informed.json": {
+          "delta_accuracy_at_1": -0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.16666666666666666,
+            0.07142857142857142
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-naive.json": {
+          "delta_accuracy_at_1": -0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.225,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-no_history.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08108108108108109,
+            0.075
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-static-norm_informed.json": {
+          "delta_accuracy_at_1": -0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.2777777777777778,
+            0.02857142857142857
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-naive.json": {
+          "delta_accuracy_at_1": 0.07894736842105263,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.027777777777777776,
+            0.18421052631578946
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.14285714285714285,
+            0.08108108108108109
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normdial-norm_informed.json": {
+          "delta_accuracy_at_1": 0.10526315789473684,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.07692307692307693,
+            0.275
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-naive.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1282051282051282,
+            0.05405405405405406
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-no_history.json": {
+          "delta_accuracy_at_1": -0.07894736842105263,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.21875,
+            0.05263157894736842
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-normgenesis-norm_informed.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.13513513513513514,
+            0.1794871794871795
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-naive.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.17142857142857143,
+            0.10256410256410256
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-no_history.json": {
+          "delta_accuracy_at_1": 0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08333333333333333,
+            0.20512820512820512
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo_context_free-vs-soda-norm_informed.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1111111111111111,
+            0.15384615384615385
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        }
+      }
+    },
+    "google/gemma-4-12B-it": {
+      "socialdial": {
+        "base": {
+          "accuracy": 0.680672268907563,
+          "ci95": [
+            0.5966386554621849,
+            0.7647058823529411
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 48,
+            "violation->adherence": 26,
+            "adherence->violation": 12,
+            "violation->violation": 33
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality."
+        },
+        "evo": {
+          "accuracy": 0.680672268907563,
+          "ci95": [
+            0.5966386554621849,
+            0.7647058823529411
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 48,
+            "violation->adherence": 26,
+            "adherence->violation": 12,
+            "violation->violation": 33
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.0,
+            "ci95": [
+              -0.03361344537815126,
+              0.03361344537815126
+            ]
+          }
+        },
+        "evo_no_history": {
+          "accuracy": 0.6974789915966386,
+          "ci95": [
+            0.6134453781512605,
+            0.773109243697479
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 48,
+            "violation->adherence": 24,
+            "adherence->violation": 12,
+            "violation->violation": 35
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.01680672268907563,
+            "ci95": [
+              -0.025210084033613446,
+              0.058823529411764705
+            ]
+          }
+        },
+        "memory_only": {
+          "accuracy": 0.6890756302521008,
+          "ci95": [
+            0.6050420168067226,
+            0.773109243697479
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 48,
+            "violation->adherence": 25,
+            "adherence->violation": 12,
+            "violation->violation": 34
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": 0.008403361344537815,
+            "ci95": [
+              -0.025210084033613446,
+              0.04201680672268908
+            ]
+          }
+        }
+      },
+      "losona": {
+        "base-naive": {
+          "adapted_accuracy_at_1": 0.15789473684210525,
+          "norm_cluster_bootstrap_ci95": [
+            0.05,
+            0.2972972972972973
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-no_history": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10526315789473684,
+            0.4473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-norm_informed": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.05263157894736842,
+            0.3902439024390244
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-naive": {
+          "adapted_accuracy_at_1": 0.39473684210526316,
+          "norm_cluster_bootstrap_ci95": [
+            0.23076923076923078,
+            0.5555555555555556
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.1,
+            0.3888888888888889
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.1794871794871795,
+            0.525
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-naive": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.15151515151515152,
+            0.4878048780487805
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.07317073170731707,
+            0.3684210526315789
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-norm_informed": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.16216216216216217,
+            0.5
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-naive": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.0975609756097561,
+            0.40540540540540543
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-no_history": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.11904761904761904,
+            0.43243243243243246
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.3684210526315789,
+          "norm_cluster_bootstrap_ci95": [
+            0.2,
+            0.5405405405405406
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        }
+      },
+      "contrasts": {
+        "evo-vs-evo_no_history-naive.json": {
+          "delta_accuracy_at_1": 0.07894736842105263,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0,
+            0.17647058823529413
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-no_history.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08333333333333333,
+            0.1388888888888889
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-norm_informed.json": {
+          "delta_accuracy_at_1": 0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08333333333333333,
+            0.1388888888888889
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-naive.json": {
+          "delta_accuracy_at_1": 0.15789473684210525,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0.05714285714285714,
+            0.2631578947368421
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.08571428571428572,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-norm_informed.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1111111111111111,
+            0.05555555555555555
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        }
+      }
+    },
+    "LGAI-EXAONE/EXAONE-4.5-33B": {
+      "socialdial": {
+        "base": {
+          "accuracy": 0.6890756302521008,
+          "ci95": [
+            0.6050420168067226,
+            0.7647058823529411
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 58,
+            "violation->adherence": 35,
+            "violation->violation": 24,
+            "adherence->violation": 2
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality."
+        },
+        "evo": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5714285714285714,
+            0.7478991596638656
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 58,
+            "violation->adherence": 38,
+            "adherence->violation": 2,
+            "violation->violation": 21
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.025210084033613446,
+            "ci95": [
+              -0.07563025210084033,
+              0.01680672268907563
+            ]
+          }
+        },
+        "evo_no_history": {
+          "accuracy": 0.6722689075630253,
+          "ci95": [
+            0.5882352941176471,
+            0.7563025210084033
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 59,
+            "violation->adherence": 38,
+            "violation->violation": 21,
+            "adherence->violation": 1
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.01680672268907563,
+            "ci95": [
+              -0.058823529411764705,
+              0.025210084033613446
+            ]
+          }
+        },
+        "memory_only": {
+          "accuracy": 0.6638655462184874,
+          "ci95": [
+            0.5714285714285714,
+            0.7478991596638656
+          ],
+          "items": 119,
+          "confusion": {
+            "adherence->adherence": 59,
+            "violation->adherence": 39,
+            "adherence->violation": 1,
+            "violation->violation": 20
+          },
+          "seed": 42,
+          "warning": "Adapted strict-output Chinese classification; invalid output is incorrect. Source overlaps with other corpora require audit; not human dialogue quality.",
+          "paired_accuracy_delta": {
+            "estimate": -0.025210084033613446,
+            "ci95": [
+              -0.06722689075630252,
+              0.01680672268907563
+            ]
+          }
+        }
+      },
+      "losona": {
+        "base-naive": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.1111111111111111,
+            0.4166666666666667
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-no_history": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10526315789473684,
+            0.4473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "base-norm_informed": {
+          "adapted_accuracy_at_1": 0.3157894736842105,
+          "norm_cluster_bootstrap_ci95": [
+            0.15,
+            0.5
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-naive": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10526315789473684,
+            0.4473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.0625,
+            0.375
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo-norm_informed": {
+          "adapted_accuracy_at_1": 0.34210526315789475,
+          "norm_cluster_bootstrap_ci95": [
+            0.16216216216216217,
+            0.5428571428571428
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-naive": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.13513513513513514,
+            0.4594594594594595
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-no_history": {
+          "adapted_accuracy_at_1": 0.23684210526315788,
+          "norm_cluster_bootstrap_ci95": [
+            0.1,
+            0.41025641025641024
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "evo_no_history-norm_informed": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.1111111111111111,
+            0.4864864864864865
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-naive": {
+          "adapted_accuracy_at_1": 0.2894736842105263,
+          "norm_cluster_bootstrap_ci95": [
+            0.1388888888888889,
+            0.45714285714285713
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-no_history": {
+          "adapted_accuracy_at_1": 0.21052631578947367,
+          "norm_cluster_bootstrap_ci95": [
+            0.0625,
+            0.375
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        },
+        "memory_only-norm_informed": {
+          "adapted_accuracy_at_1": 0.2631578947368421,
+          "norm_cluster_bootstrap_ci95": [
+            0.10526315789473684,
+            0.4473684210526316
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Automated judge, adapted prompt, one greedy response: not the official accuracy-at-3 or human validation."
+        }
+      },
+      "contrasts": {
+        "evo-vs-evo_no_history-naive.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1388888888888889,
+            0.08108108108108109
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-no_history.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.125,
+            0.05405405405405406
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-evo_no_history-norm_informed.json": {
+          "delta_accuracy_at_1": 0.05263157894736842,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.04878048780487805,
+            0.16666666666666666
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-naive.json": {
+          "delta_accuracy_at_1": -0.02631578947368421,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.1891891891891892,
+            0.11428571428571428
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-no_history.json": {
+          "delta_accuracy_at_1": 0,
+          "paired_norm_cluster_bootstrap_ci95": [
+            0,
+            0
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        },
+        "evo-vs-memory_only-norm_informed.json": {
+          "delta_accuracy_at_1": 0.07894736842105263,
+          "paired_norm_cluster_bootstrap_ci95": [
+            -0.02631578947368421,
+            0.20588235294117646
+          ],
+          "scenarios": 38,
+          "norm_clusters": 22,
+          "seed": 42,
+          "warning": "Adapted automatic judge, one response, synthetic English scenarios; not official LoSoNA accuracy-at-3 or human validation."
+        }
+      }
+    }
+  },
+  "provenance": {
+    "registry_sha256": "ca78f3e3fd3955de11ee033adcaa42fc0aeb158a459fd82a679d4196c10f7e58",
+    "studies": {
+      "Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a": {
+        "folder": "/Users/hongminki/Github/NormGenesis-Evo/outputs/cloud-results/run-20261028-103455-4421/cloud-study-v1",
+        "remote_files_verified": 287,
+        "local_additions": 173,
+        "local_report_sha256": "e3cefd7684b0fafddff9e4e09c6e4d4b7ea0cc81d4d2470dc55c64236eeb3411",
+        "socialdial_sha256": "6a5c97404e9bde016337d83443c4d795844bc879db6891b1f7ce85e0b555dd06",
+        "remote_manifest_sha256": "8064528304c68ce4f42882c551265a9b22f1f8e45fb5af9311bfb986611f79a1"
+      },
+      "Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc": {
+        "folder": "/Users/hongminki/Github/NormGenesis-Evo/outputs/cloud-results/run-20261028-112650-4421/cloud-study-qwen35-2b-v1",
+        "remote_files_verified": 287,
+        "local_additions": 173,
+        "local_report_sha256": "86870822422622c9ec63ec5a41717a00a682b67d42892ff50985426d4fc7feb0",
+        "socialdial_sha256": "16d2735d54e94a7acf5bb09708f4e6e11bb7aebc7e58fbf28bce29f4caf5c4de",
+        "remote_manifest_sha256": "a3904cbd723b7c16ab5704350c870824a69c05a4df866d8744bae389422d977d"
+      },
+      "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a": {
+        "folder": "/Users/hongminki/Github/NormGenesis-Evo/outputs/cloud-results/run-20261028-123616-4421/cloud-study-qwen35-9b-v1",
+        "remote_files_verified": 287,
+        "local_additions": 173,
+        "local_report_sha256": "cf8038c6fb1ec82c8f6352a37d34b7f913c6174bfa338a346cf5784d27950682",
+        "socialdial_sha256": "cf856fdd7057be37429ce3e0e91496981d36e4682204df81dbbaa15f4d9d5e90",
+        "remote_manifest_sha256": "60b6bd43a59dbb765db6f7a9f0a58318e81ab3c616b621554de6de8686ce9e55"
+      },
+      "allenai/Olmo-3-7B-Instruct@6e5971d9eba42665f5bd5a0fcf047f299ce1dccc": {
+        "folder": "/Users/hongminki/Github/NormGenesis-Evo/outputs/cloud-results/run-20261028-130636-4421/cloud-study-olmo3-7b-v1",
+        "remote_files_verified": 287,
+        "local_additions": 173,
+        "local_report_sha256": "4987e01fc20b82f8514a8c2cfa720f95f4918f33ed728a84ddbb9644f245e8a9",
+        "socialdial_sha256": "73e0e37d036ec3333e0320dd9d293346bec0c2bdc5b370150002078b0915f473",
+        "remote_manifest_sha256": "c3d8d27026d863048ffcd5b6f9de2a41fc2d3508b6bfb9d3fac27f4d1fc2cb5a"
+      },
+      "google/gemma-4-12B-it@707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7": {
+        "folder": "/Users/hongminki/Github/NormGenesis-Evo/outputs/cloud-results-extra/run-20261028-160234-20696/extra-study-gemma4-12b-v1",
+        "remote_files_verified": 107,
+        "local_additions": 71,
+        "local_report_sha256": "fcd44e81178750ebb40c5cdb02821614a8b4b5db22e113e5eb9a6c587a45a669",
+        "socialdial_sha256": "82ac2fdf0c8639decde1f19f2b439acf8ca7eda898abf8716b8dd69eace4be1b",
+        "remote_manifest_sha256": "ad3e5f71dca0b9f433831a9f83b254b9a75f1c4714ef5adb31556fac203f0b97"
+      },
+      "LGAI-EXAONE/EXAONE-4.5-33B@570aa4b15a4f45ba1133072b45f50198f6e3b4fd": {
+        "folder": "/Users/hongminki/Github/NormGenesis-Evo/outputs/cloud-results-extra/run-20261028-165238-20696/extra-study-exaone45-33b-v1",
+        "remote_files_verified": 107,
+        "local_additions": 71,
+        "local_report_sha256": "122b8957bdb61ebbaa2c5232bee17460d90f7c95a9b5fb26ea1210809ae63b8e",
+        "socialdial_sha256": "ca403b68015018d3404901c00da235b6ee1208676b75f4d92f38fce0ff0d31cb",
+        "remote_manifest_sha256": "6dca986aaf5198ba8558040df686fa41471f2672c5801c9947134a692818c5a3"
+      }
+    }
+  }
+}

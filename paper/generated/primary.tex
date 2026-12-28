@@ -1,0 +1,12 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrcrcr}\toprule
+& & Identical & Q judge: preference [95\% CI] & $n$ & N judge: preference [95\% CI] & $n$\\
+Learner & Seed & responses & & & & \\\midrule
+Qwen 4B & 41 & 20/36 & 0.495 [0.389, 0.602] & 28 & 0.495 [0.458, 0.528] & 25 \\
+Qwen 4B & 42 & 15/36 & 0.597 [0.486, 0.722] & 28 & 0.500 [0.417, 0.583] & 22 \\
+OLMo 7B & 41 & 21/36 & 0.477 [0.431, 0.528] & 28 & 0.514 [0.463, 0.565] & 28 \\
+OLMo 7B & 42 & 18/36 & 0.495 [0.421, 0.560] & 28 & 0.551 [0.500, 0.606] & 25 \\
+\bottomrule\end{tabular}
+\caption{Full versus memory-only world-data training, with history at inference. Preference $.5$ is neutral and ties score $.5$. Q: Qwen3.8 Flash; N: Nemotron 3.5 Lightning. $n$ counts retained order-consistent, rateable pairs out of 36. The original country/family bootstrap intervals are exploratory: only three translated topics underlie the nominal nine country-family clusters. All four settings include $.5$ in both judges' intervals.}
+\label{tab:world-primary}\end{table*}

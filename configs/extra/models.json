@@ -1,0 +1,14 @@
+{
+  "gemma4-12b": {
+    "model_id": "google/gemma-4-12B-it",
+    "model_revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+    "precision": "bfloat16",
+    "min_free_gib": 30
+  },
+  "exaone45-33b": {
+    "model_id": "LGAI-EXAONE/EXAONE-4.5-33B",
+    "model_revision": "570aa4b15a4f45ba1133072b45f50198f6e3b4fd",
+    "precision": "nf4",
+    "min_free_gib": 75
+  }
+}

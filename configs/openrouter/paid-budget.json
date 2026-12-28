@@ -1,0 +1,12 @@
+{
+  "cap_usd": 10.0,
+  "krw_budget": 20000,
+  "planning_krw_per_usd": 1600,
+  "models": {
+    "qwen/qwen3.8-flash": {"prompt": 0.15, "completion": 0.47},
+    "nvidia/nemotron-3.5-lightning": {"prompt": 0.07, "completion": 0.20}
+  },
+  "max_input_bytes": 20000,
+  "max_output_tokens": 512,
+  "note": "Prices USD per million tokens. Global USD10 API cap; remaining KRW margin is reserved for exchange/fees/taxes. Never auto-top-up."
+}

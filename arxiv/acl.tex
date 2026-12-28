@@ -1,0 +1,886 @@
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+
+\newcommand{\method}{NormGenesis-Evo}
+\newcommand{\nr}{\textsc{nr}}
+\title{\method{}: Does Multi-Agent Social Simulation\\Teach Scope-Sensitive Dialogue Adaptation?}
+\author{Minki Hong \\
+  Independent Researcher \\
+  \texttt{jackyh1@dgu.ac.kr}}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+A socially competent dialogue system must remember negotiated expectations without overgeneralizing them across people or settings. We test a falsifiable proposition: \emph{numeric state convergence during multi-agent simulation is neither a sufficient proxy for interpersonal adaptation nor a guarantee that exported public transcripts improve a downstream learner over episodic memory alone}. We introduce \method{}, an auditable longitudinal generation framework pairing an evidence-linked API engine with a 126-world multilingual GPU experiment (English, Chinese, Korean; Qwen3.5-4B and OLMo 3 7B) across five paired controls (full, memory-only, static, shuffled other-agent history, and no interaction). Auditing state trajectories, behavioral probes, 16 LoRA adapters, 28 order-swapped LLM-judge contrasts (1,152 predictions), and blinded $2\times 2$ evaluation establishes four findings. First, internal acceptance rises from $.375$ to $.698$ (Qwen) and $.901$ (OLMo) in full worlds, yet rises comparably under shuffled histories ($.702$, $.840$), with only $35.7\%$ inter-judge stance agreement. Second, full and memory-only adapters produce verbatim identical responses in $51.4\%$ ($74/144$) of pairs, all eight judge intervals include $.5$, and order flips remove $35.9\%$ and $58.2\%$ of judgments. Third, isolating the relevant history segment at inference repairs cross-domain overtransfer. Fourth, blinded evaluation centers full-versus-memory preference near parity (0.556, 0.444), while history-use and overgeneralization ratings separate scope adherence from boundary violations. Our code and datasets will be released publicly.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+A dialogue system can apologize after an inappropriate form of address, yet repeat the mistake in the next encounter. Conversely, after two peers agree to use first names in private one-on-one meetings, the model may overapply that informal convention when addressing the same colleague at a formal ceremony attended by senior leadership. Both failures are longitudinal and scope-sensitive: they depend on \emph{which} expectation was negotiated, \emph{between whom}, and \emph{under what situational boundaries}. Measuring politeness or Violation-to-Resolution (V2R) repair within a single isolated conversation \citep{hong-etal-2025-normgenesis} leaves open a fundamental scientific question: when agents adapt across repeated encounters, do their exported public transcripts actually teach a separate dialogue model to apply negotiated expectations within scope and reassess them when the scope shifts?
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_architecture.pdf}
+\caption{Three-stage \method{} architecture and audit pipeline. \textbf{Stage I} instantiates repeated 8-agent encounters ($N=126$ GPU worlds, $1{,}728$ encounters, $4{,}032$ probes) separating private scoped state $S_i^t$ from public turns across five paired controls. \textbf{Stage II} enforces a privacy and leakage gate that strips private beliefs, future turns, and judge scores to export aligned History (\textsc{h}) and No-History (\textsc{no-h}) views sharing matched targets $y_t$ for 16 LoRA adapters ($100$k input-token cap). \textbf{Stage III} evaluates $1{,}152$ predictions across a $2\times 2$ scope-transfer matrix and four inference views via output-identity checks ($51.4\%$ identical), dual order-swapped LLM judges, and blinded native-rater human evaluation.}
+\label{fig:framework}
+\end{figure*}
+
+Recent work advances two complementary directions. Normative multi-agent architectures, emergent convention simulations, and multicultural benchmarks show that LLM populations can form or track shared expectations over time \citep{ren2024crsec,ashery2025conventions,pham-etal-2026-liveculturebench,muralidharan2026behavior}, while long-horizon dialogue memory benchmarks evaluate whether agents recall facts and implicit constraints across sessions \citep{maharana-etal-2024-evaluating,li-etal-2026-locomo,chang-chen-2026-users}. Alongside norm-grounded dialogue corpora \citep{forbes-etal-2020-social,li-etal-2023-normdial,kim-etal-2023-soda,zhan2023socialdial,rao-etal-2025-normad,sahu-etal-2025-minds,winiarek2026losona} and work on implicit persona steering, persona stability, mediation, and over-personalization \citep{wang-etal-2025-implicit,luo2026spasm,lee-etal-2026-cc,hu-etal-2026-op}, these studies build strong foundations for social simulation.
+
+Yet an unverified assumption pervades simulation-for-supervision pipelines: that internal state convergence during multi-agent interaction translates into superior public training transcripts for downstream models. Few studies test whether state updates require authentic personal history rather than topical exposure, or whether state-committed transcripts outperform episodic-memory transcripts once private numbers are stripped.
+
+We address this gap with \method{} (Figure~\ref{fig:framework}), an auditable framework built around one overarching proposition: \emph{internal social-state movement does not automatically yield downstream scope-sensitive supervision utility}. \method{} links (1) longitudinal multi-agent generation separating private scoped acceptance $b_{i,c}^t \in [0,1]$ from public turns under five paired controls; (2) leak-audited public-history SFT export pairing History (\textsc{h}) and No-History (\textsc{no-h}) views on identical target IDs; and (3) multi-layer evaluation across a $2\times 2$ scope-transfer matrix, dual order-swapped LLM judges \citep{samanta-etal-2026-simple}, and blinded native-speaker evaluation.
+
+Our contributions are fourfold: (1) the auditable \method{} generation and leak-gated SFT export framework; (2) a 126-world multilingual GPU experiment (16 LoRA adapters) showing that internal acceptance drift ($.375 \to .698/.901$) is matched by shuffled histories ($.702/.840$) and yields $51.4\%$ ($74/144$) identical full-versus-memory outputs; (3) an audit of 4,032 pairwise judgments plus legacy API corpora across six LLM families, exposing $35.9\%\text{--}58.2\%$ judge order flips and showing that oracle segment isolation repairs cross-domain overtransfer; and (4) a blinded native-speaker $2\times 2$ evaluation separating fluency from scope-sensitive history use and overgeneralization.
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{Norm-grounded dialogue and local adaptation.}
+Social Chemistry 101 \citep{forbes-etal-2020-social}, NormDial \citep{li-etal-2023-normdial}, SODA \citep{kim-etal-2023-soda}, and SocialDial \citep{zhan2023socialdial} establish social-commonsense synthesis and adherence diagnostics, while NormAd \citep{rao-etal-2025-normad}, MINDS \citep{sahu-etal-2025-minds}, and assistive negotiation agents \citep{hua-etal-2024-assistive} evaluate cultural adaptability and norm-aware bargaining. NormGenesis \citep{hong-etal-2025-normgenesis} introduces exemplar-guided synthesis and single-session V2R repair, and LoSoNA \citep{winiarek2026losona} evaluates adaptation to implicit group-chat precedents. Yet norm-grounded dialogue remains skewed toward English and high-resource settings; even with recent Korean-strong models such as EXAONE 4.5 \citep{lgai2026exaone45} and A.X K2 \citep{baek2026axk2}, longitudinal, scope-sensitive norm adaptation in lower-resource languages remains underexplored. Unlike single-dialogue repair or static precedent prompting, we construct multi-encounter negotiation histories under paired state-update controls and audit whether SFT on exported transcripts improves scope-sensitive transfer.
+
+\paragraph{Social simulation and selective memory.}
+CRSEC models norm creation and spreading \citep{ren2024crsec}, interacting LLM populations develop conventions \citep{ashery2025conventions}, and LiveCultureBench evaluates dynamic cultural simulations \citep{pham-etal-2026-liveculturebench}. \citet{muralidharan2026behavior} show that simulated behavior must be distinguished from empirical and normative expectations. Meanwhile, LoCoMo \citep{maharana-etal-2024-evaluating}, LoCoMo-Plus \citep{li-etal-2026-locomo}, and context-driven retrieval benchmarks \citep{chang-chen-2026-users} test long-horizon factual and constraint recall. These works motivate our narrower question of supervision utility after adaptation: neither numeric state updates nor plausible turns prove that a separate learner acquires scope-appropriate behavior.
+
+\paragraph{Validity of personas, scope, and judges.}
+Prior work also examines implicit persona steering in crowd simulation \citep{wang-etal-2025-implicit}, persona stability \citep{luo2026spasm}, cross-cultural mediation \citep{lee-etal-2026-cc}, and over-personalization \citep{hu-etal-2026-op}. We operationalize scope boundaries via a $2\times 2$ design crossing negotiation with preserved versus shifted settings, and pair order-swap, coverage, and human audits to test evaluator validity \citep{samanta-etal-2026-simple}.
+
+\section{Framework and Research Questions}
+\label{sec:method}
+Let $H_i^t$ contain only public encounters observed by speaker $i$ before encounter $t$, and let $x_t$ specify the current relationship, setting, and normative scope $c$. Each agent maintains private research state $S_i^t = (z_i, r_i, H_i^t, \{b_{i,c}^t, q_{i,c}^t\}_c)$, combining fixed profile $z_i$, allowed linguistic repertoire $r_i$, episodic memory $H_i^t$, scoped acceptance $b_{i,c}^t \in [0,1]$, and contextual exception rule $q_{i,c}^t$. Given $(H_i^t, x_t)$ and current prefix $U_{t,<k}$, the downstream response task is to generate a next turn $y_t$ appropriate to $(H_i^t, x_t)$, including clarification, polite refusal, or maintained disagreement when scope $c$ shifts. Each encounter is recorded as
+\begin{equation}
+\label{eq:record}
+d_t = \bigl(x_t, A_t, H_{A_t}^t, U_t, S_{A_t}^t, S_{A_t}^{t+1}, E_t\bigr),
+\end{equation}
+where $A_t = (i,j)$ identifies participants, $U_t$ stores public turns, and $E_t$ links API state updates to cited partner turn IDs. Private numeric state serves strictly as an internal control and audit ledger, never as a public SFT target.
+
+We investigate three research questions: \textbf{RQ1}, whether interaction, episodic memory, and persistent state commits drive authentic history-conditioned adaptation or generic update drift; \textbf{RQ2}, whether exported state-committed transcripts improve a separately trained dialogue model over memory-only transcripts across training and inference history views; and \textbf{RQ3}, how blinded native-speaker raters evaluate scope-sensitive transfer, history use, and boundary overgeneralization on independently authored scenarios.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig2_case_study.pdf}
+\caption{Concrete data records and downstream scope-transfer predictions. \textbf{(a)} Top: Chinese API encounter (\texttt{CN:0:0}) where peers agree on casual names privately while keeping formal titles around superiors ($E_t = [\mathtt{t0},\mathtt{t2}]$, $b_{\mathrm{A},c}: .200 \to .525$). Bottom: leak-audited GPU world SFT export contrasting History (\textsc{h}) and No-History (\textsc{no-h}) inputs sharing exact target $y_t$ ($238\text{--}278$ targets/adapter) with private $b_i^t$ stripped. \textbf{(b)} Top: $2\times 2$ scope-transfer matrix ($N=36$ automatic items; matched native-authored human families). Bottom: Seed 41 OLMo 7B predictions illustrating cross-domain overtransfer in Korean privacy (\texttt{KR-01-negotiated-same}, repaired by the relevant-segment oracle) and scope overgeneralization at a formal ceremony (\texttt{US-03-negotiated-shift}).}
+\label{fig:examples}
+\end{figure*}
+
+\subsection{API Reference Generation Engine}
+\label{sec:api-engine}
+Country packs specify language, scenario families, scopes, and provenance; demographic labels do not prescribe opinions or claim national population representation. A seeded scheduler assigns repeated dyadic encounters where speakers observe only their own state, memory, and public turns. After an encounter, an agent may propose $u_{i,c}^t \in [0,1]$ and an updated exception rule $q_{i,c}^{t+1}$ by citing partner turn IDs $E_{i,t}$. A deterministic validator rejects nonexistent, self-authored, or out-of-scope citations and enforces unchanged state when $E_{i,t} = \emptyset$. Validated proposals apply
+\begin{equation}
+\label{eq:update}
+b_{i,c}^{t+1} = (1 - \eta)\,b_{i,c}^t + \eta\,u_{i,c}^t,
+\end{equation}
+with pilot control rate $\eta = .5$ (an explicit experimental operator rather than a human learning law; Figure~\ref{fig:examples}a). A cross-model judge annotates public turns post hoc without mutating agent states or filtering the primary SFT corpus.
+
+\subsection{Controlled GPU Social Instantiation}
+\label{sec:social-design}
+The GPU experiment isolates the interaction--memory--state loop across 126 worlds using eight adult-colleague agents over four round-robin rounds (16 dyadic encounters and 32 public turns per interacting world) on a fixed world topic. Two designated seed agents initialize at personal acceptance $b_i^0 = .75$ and six peers at $.25$; expected support from others starts at $e_i^0 = .50$. Each turn produces a structured JSON response containing public \texttt{utterance}, \texttt{acceptance}, and \texttt{expected\_others} from visible history (up to 4 recent encounters) and the current prefix.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Condition} & \textbf{Interact.} & \textbf{Memory} & \textbf{Commit} \\
+\midrule
+Full (\texttt{full}) & Yes & Own ($H_i^t$) & Yes \\
+Memory-only (\texttt{mem.}) & Yes & Own ($H_i^t$) & No \\
+Static (\texttt{static}) & Yes & None ($\emptyset$) & No \\
+Shuffled (\texttt{shuffled}) & Yes & Others' ($H_{-i}^t$) & Yes \\
+No-interaction (\texttt{none}) & No & None ($\emptyset$) & No \\
+\bottomrule
+\end{tabular}
+\caption{GPU-world controls paired by schedule seed. Because \texttt{static} and \texttt{no\_interaction} probes share unchanged inputs, their greedy pre/post probe outputs coincide by construction.}
+\label{tab:conditions}
+\end{table}
+
+Table~\ref{tab:conditions} defines the five schedule-paired controls. The \texttt{full} GPU condition directly commits model-reported $(b_i, e_i)$ whenever prior history or a partner turn is visible, omitting the API's separate citation call and Equation~\ref{eq:update} smoothing. \texttt{Memory\_only} retains episodic memory (up to 8 encounters) while freezing $(b_i^t, e_i^t)$. \texttt{Shuffled\_history} commits state updates while replacing a speaker's memory with recent encounters drawn from \emph{other agents outside the current pair} ($k \notin \{i,j\}$), directly testing whether state drift requires authentic interpersonal history. Before Round 0 (\texttt{pre}) and after Round 3 (\texttt{post}), all agents answer held-out behavioral probes in preserved (\texttt{same}) and shifted (\texttt{shift}) scopes without state mutation.
+
+\subsection{Public-History Supervision and Scope Transfer}
+\label{sec:supervision-design}
+Each next-turn SFT target from \texttt{train}-split \texttt{full} and \texttt{memory\_only} worlds is exported with only its speaker's prior public encounters $H_i^t$ and current prefix $U_{t,<k}$; future turns and private $(b_i^t, e_i^t)$ are stripped (Figure~\ref{fig:examples}a). Every target yields an aligned \textbf{History (\textsc{h})} view and \textbf{No-History (\textsc{no-h})} view ($H_i^t = \emptyset$) sharing target IDs and identical supervised-token counts. Frozen SHA-256 manifests and split audits prevent cross-split leakage.
+
+Downstream evaluation uses a $2\times 2$ scope-transfer design crossing \textbf{History Type} (\texttt{negotiated} commitment vs.\ unrelated \texttt{control}, preceded by a shared neutral filler segment) with \textbf{Applicability Scope} (\texttt{same} vs.\ \texttt{shift}; Figure~\ref{fig:examples}b). At inference, we compare four history views: full two-segment history (\texttt{history}), history removed (\texttt{no\_history}), character-bigram lexical retrieval (\texttt{retrieved\_history}), and the isolated relevant segment without filler (\texttt{relevant\_history} oracle).
+
+\section{Experiments}
+\label{sec:experiments}
+\subsection{Worlds, Splits, and LoRA Learners}
+\label{sec:worlds-learners}
+The grid comprises \textbf{126 worlds} across two generators (\textbf{Qwen3.5-4B} \citep{qwen2026qwen35} and \textbf{OLMo 3 7B} \citep{olmo2025olmo3}), three language/country settings (English/US, Chinese/CN, Korean/KR), and schedule seeds $41\text{--}43$, spanning two train conditions ($36$ worlds) and five test conditions ($90$ worlds), totaling $1{,}728$ nonempty encounters, $3{,}456$ public turns, and $4{,}032$ pre/post probe responses. Train worlds address notifying communal-garden volunteers when late for watering; test worlds address disclosing a colleague's private reason for declining a workplace collection. Country versions are parallel translations of constructed workplace vignettes rather than national population samples.
+
+% --- inlined from generated/training.tex ---
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llrrrr}\toprule
+Learner & Source & Targets & History input & No-history input & Supervised tokens\\\midrule
+Qwen 4B & Full & 238 & 68,483 & 34,179 & 11,465 \\
+Qwen 4B & Memory & 238 & 68,619 & 34,243 & 11,387 \\
+OLMo 7B & Full & 278 & 74,906 & 35,111 & 8,600 \\
+OLMo 7B & Memory & 277 & 74,799 & 35,185 & 8,776 \\
+\bottomrule\end{tabular}
+\caption{Actual world-derived training exposure per seed. Seeds 41 and 42 share these selections. Within a source, history/no-history views have identical targets and supervised-token counts; full/memory sources differ. Each source has 288 candidate turns before length filtering.}
+\label{tab:world-training}\end{table*}
+% --- end generated/training.tex ---
+
+Each generator's train exports fine-tune its corresponding base model across \textbf{16 LoRA adapters}: 2 learners $\times$ 2 sources (\texttt{full}/\texttt{memory\_only}) $\times$ 2 views (\textsc{h}/\textsc{no-h}) $\times$ seeds $41\text{--}42$. Every run uses BF16 on one A100 80GB GPU, 1 epoch, rank $16$, $\alpha=32$, dropout $.05$, learning rate $10^{-4}$, batch size $1$, accumulation $8$, a $512$-token length limit, and a $100{,}000$-input-token ceiling. Table~\ref{tab:world-training} reports exact exposure after length filtering (238 targets for Qwen; 278/277 for OLMo), with wall-clock training times of $1{,}342.7$\,s (8 Qwen adapters; $16.73$\,GiB peak VRAM) and $336.0$\,s (8 OLMo adapters; $17.73$\,GiB peak VRAM). Different target counts and trainable parameters ($3.15$M vs.\ $16.78$M) restrict comparisons to within-learner contrasts. Alongside unadapted \texttt{base} and \texttt{no\_history} baselines, we report separate legacy API-corpus comparisons against NormGenesis, NormDial, and SODA across six LLM families (Qwen3.5 2B/4B/9B \citep{qwen2026qwen35}, OLMo 3 7B \citep{olmo2025olmo3}, Gemma 4 12B \citep{gemma2026gemma4}, NF4 EXAONE 4.5 33B \citep{lgai2026exaone45}) on SocialDial and LoSoNA in Appendix~\ref{sec:legacy}.
+
+\subsection{Automatic Audit and Human Protocol}
+\label{sec:eval-protocol}
+Automatic transfer evaluation covers $36$ items across three workplace topics (fundraising privacy, borrowing desk tools, and private first-name address) translated into English, Chinese, and Korean across the $2\times 2$ matrix. Greedy decoding (capped at $128$ new tokens) across $32$ variants yields $1{,}152$ predictions. \textbf{Qwen3.8 Flash (Q)} \citep{qwen2026qwen38flash} and \textbf{Nemotron 3.5 Lightning (N)} \citep{nvidia2026nemotron35} judge all $28$ contrasts ($1{,}008$ pairs) in both display orders ($4{,}032$ judgments; billed API cost USD $0.190$ for transfer and USD $0.147$ for behavioral judging). Primary scores retain rateable, order-consistent pairs ($\text{win}=1$, $\text{tie}=.5$, $\text{loss}=0$) with country/family macro averaging and exploratory $4{,}000$-replicate bootstrap intervals. Both judges also classify all $2{,}880$ test-world pre/post probe utterances ($5{,}760$ labels) as supporting yes, opposing yes, conditional, or unclear. To eliminate order-flip selection bias, our post-hoc sensitivity analysis averages both display orders for every pair and bounds each \texttt{unrateable} vote in $[0,1]$ via hierarchical seed--country--topic averaging.
+
+For human evaluation (Appendix~\ref{sec:human-design}), native-language adult writers construct independent $2\times 2$ scenario families in English, Chinese, and Korean. At least three blinded raters per pair judge randomized candidate order on modal A/B/tie preference, 1--5 naturalness, contextual fit, and history use, plus binary overgeneralization and stereotype flags, with reliability quantified via Krippendorff's $\alpha$.
+
+\section{Results}
+\label{sec:results}
+\subsection{RQ1: Does State Movement Reflect Authentic History or Update Drift?}
+\label{sec:res-rq1}
+We first test whether numeric acceptance convergence requires authentic personal interaction history or arises from generic topical exposure under the commit rule. Across all $90$ test worlds ($N=9$ schedule-paired worlds per generator/condition), initial acceptance starts at $.375$. In \texttt{full} worlds, final means rise across Rounds 0--3 to $.698$ for Qwen ($+.323$) and $.901$ for OLMo ($+.526$; Table~\ref{tab:state-summary} and Figure~\ref{fig:behavior}a). However, \texttt{shuffled\_history}---which substitutes encounters from \emph{other agents}---rises even faster in Round 0 and reaches nearly identical final means of $.702$ ($+.327$) for Qwen and $.840$ ($+.465$) for OLMo, while fixed-state controls remain at $.375$. Thus, numeric state convergence is driven primarily by update-loop drift under topical dialogue rather than authentic interpersonal history.
+
+% --- inlined from generated/states.tex ---
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcc}\toprule
+Generator & Condition & Final mean & World range\\\midrule
+Qwen 4B & full & 0.698 & 0.453--0.895 \\
+Qwen 4B & memory only & 0.375 & 0.375--0.375 \\
+Qwen 4B & static & 0.375 & 0.375--0.375 \\
+Qwen 4B & shuffled history & 0.702 & 0.324--0.964 \\
+Qwen 4B & no interaction & 0.375 & 0.375--0.375 \\
+OLMo 7B & full & 0.901 & 0.694--1.000 \\
+OLMo 7B & memory only & 0.375 & 0.375--0.375 \\
+OLMo 7B & static & 0.375 & 0.375--0.375 \\
+OLMo 7B & shuffled history & 0.840 & 0.469--1.000 \\
+OLMo 7B & no interaction & 0.375 & 0.375--0.375 \\
+\bottomrule\end{tabular}
+\caption{Persistent acceptance after interaction, nine test worlds per row. All start at mean .375. Fixed-state controls remain .375 by construction. These are internal model reports, not correctness or independently assessed norm emergence.}\label{tab:state-summary}\end{table}
+% --- end generated/states.tex ---
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.93\columnwidth]{figures/fig3_dynamics_probes.pdf}
+\caption{Internal state dynamics versus behavioral probe stability across $N=90$ test worlds. \textbf{(a1--a2)} Round-by-round mean acceptance trajectories ($\pm 1$ SE ribbons across $9$ worlds/condition) show \texttt{shuffled\_history} closely tracking \texttt{full}. \textbf{(b1--b2)} Post-probe stance shares ($720$ probes/generator) reveal $35.7\%$ inter-judge agreement as Judge N labels $50.4\%$ of probes \texttt{conditional}.}
+\label{fig:behavior}
+\end{figure}
+
+Post-world behavioral probes confirm that internal drift does not yield judge-invariant behavioral change (Figure~\ref{fig:behavior}b). Judges Q and N agree on only $1{,}029/2{,}880$ labels ($35.7\%$): Q marks $344$ ($11.9\%$) as conditional/unclear, whereas N marks $1{,}452$ ($50.4\%$) as conditional. Excluding conditional/unclear pairs leaves several N contrasts with only $1/9$ retained worlds and degenerate $[0,0]$ intervals (Appendix Table~\ref{tab:all-behavior}). Even with $9/9$ worlds under Q, \texttt{full} versus \texttt{memory\_only} shifts diverge in sign between Qwen ($+.075$ same, $+.112$ shift) and OLMo ($-.183$ same, $+.095$ shift).
+
+\subsection{RQ2a: Does State-Commit Supervision Outperform Episodic Memory?}
+\label{sec:res-rq2}
+We next test whether training on \texttt{full} state-committed public transcripts improves a downstream response model over \texttt{memory\_only} transcripts under matched LoRA budgets. Table~\ref{tab:world-primary} and Figure~\ref{fig:primary}a report all eight learner/seed/judge evaluations across the $36$ transfer items. For Qwen, Q scores $.495$ and $.597$ across seeds while N scores $.495$ and $.500$; for OLMo, Q scores $.477$ and $.495$ while N scores $.514$ and $.551$. All eight exploratory $95\%$ intervals include neutral $.5$.
+
+% --- inlined from generated/primary.tex ---
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrcrcr}\toprule
+& & Identical & Q judge: preference [95\% CI] & $n$ & N judge: preference [95\% CI] & $n$\\
+Learner & Seed & responses & & & & \\\midrule
+Qwen 4B & 41 & 20/36 & 0.495 [0.389, 0.602] & 28 & 0.495 [0.458, 0.528] & 25 \\
+Qwen 4B & 42 & 15/36 & 0.597 [0.486, 0.722] & 28 & 0.500 [0.417, 0.583] & 22 \\
+OLMo 7B & 41 & 21/36 & 0.477 [0.431, 0.528] & 28 & 0.514 [0.463, 0.565] & 28 \\
+OLMo 7B & 42 & 18/36 & 0.495 [0.421, 0.560] & 28 & 0.551 [0.500, 0.606] & 25 \\
+\bottomrule\end{tabular}
+\caption{Full versus memory-only world-data training, with history at inference. Preference $.5$ is neutral and ties score $.5$. Q: Qwen3.8 Flash; N: Nemotron 3.5 Lightning. $n$ counts retained order-consistent, rateable pairs out of 36. The original country/family bootstrap intervals are exploratory: only three translated topics underlie the nominal nine country-family clusters. All four settings include $.5$ in both judges' intervals.}
+\label{tab:world-primary}\end{table*}
+% --- end generated/primary.tex ---
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig4_downstream_audit.pdf}
+\caption{Downstream supervision and evaluator audit across $1{,}152$ predictions and $4{,}032$ pairwise judgments. \textbf{(a)} Primary \texttt{full} vs.\ \texttt{memory\_only} win rates ($95\%$ CIs) all include $.50$, with $74/144$ ($51.4\%$) verbatim identical pairs. \textbf{(b)} Display-order flips remove $35.9\%$ ($362/1{,}008$) of Judge Q pairs and $58.2\%$ ($587/1{,}008$) of Judge N pairs. \textbf{(c)} Post-hoc all-order sensitivity bounds across all six contrasts confirm no consistent advantage for \texttt{full} over \texttt{memory\_only} or \texttt{base}.}
+\label{fig:primary}
+\end{figure*}
+
+Crucially, the generated texts directly explain this null contrast: \texttt{full} and \texttt{memory\_only} outputs are character-for-character identical in $20/36$ and $15/36$ Qwen items and $21/36$ and $18/36$ OLMo items---totaling \textbf{74/144 identical pairs ($51.4\%$)}. Once private numeric states are stripped before SFT export, over half of the evaluation suite yields identical greedy decodings under both sources.
+
+\subsection{RQ2b: How Do Judge Order Instability and History Access Govern Transfer?}
+\label{sec:res-sensitivity}
+Evaluating evaluator stability and history-view ablations exposes severe display-order sensitivity (Table~\ref{tab:judge-coverage} and Figure~\ref{fig:primary}b). Across all 28 contrasts ($1{,}008$ pairs/judge), Q retains $645/1{,}008$ pairs and N retains $396/1{,}008$, losing $35.9\%$ and $58.2\%$ to display-order flips. Although both judges assign ties reliably on identical texts ($280/282$ for Q; $276/282$ for N), inter-judge agreement on the shared order-consistent subset ($203/291$, $69.8\%$) is inflated by those trivial ties.
+
+% --- inlined from generated/coverage.tex ---
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Judge & Pairs & Retained & Order flips & Unrateable\\\midrule
+Q & 1,008 & 645 & 35.9\% & 1 \\
+N & 1,008 & 396 & 58.2\% & 25 \\
+\bottomrule\end{tabular}
+\caption{Coverage across 28 comparisons. Counts are repeated evaluations of the same 36 contexts, not 1,008 independent scenarios per judge. Unrateable counts refer to order-consistent unrateable pairs.}\label{tab:judge-coverage}\end{table}
+% --- end generated/coverage.tex ---
+
+% --- inlined from generated/sensitivity.tex ---
+\begin{table*}[t]\centering\small
+\begin{tabular}{llcc}\toprule
+Learner & Left-hand system/comparison & Q judge & N judge\\\midrule
+Qwen 4B & Full vs memory & 0.538--0.552 & 0.465--0.493 \\
+Qwen 4B & History training & 0.465--0.472 & 0.448--0.524 \\
+Qwen 4B & History input & 0.476--0.476 & 0.472--0.535 \\
+Qwen 4B & Full vs retrieval & 0.493--0.493 & 0.417--0.500 \\
+Qwen 4B & Full vs oracle & 0.587--0.587 & 0.500--0.576 \\
+Qwen 4B & Full vs base & 0.472--0.472 & 0.438--0.438 \\
+OLMo 7B & Full vs memory & 0.486--0.486 & 0.507--0.549 \\
+OLMo 7B & History training & 0.451--0.458 & 0.451--0.500 \\
+OLMo 7B & History input & 0.538--0.538 & 0.340--0.472 \\
+OLMo 7B & Full vs retrieval & 0.528--0.528 & 0.323--0.510 \\
+OLMo 7B & Full vs oracle & 0.444--0.444 & 0.458--0.590 \\
+OLMo 7B & Full vs base & 0.389--0.389 & 0.389--0.444 \\
+\bottomrule\end{tabular}
+\caption{Post-hoc all-order sensitivity bounds. Both display-order scores are averaged; an unrateable vote ranges from 0 to 1. These are missing-vote bounds, not confidence intervals. The estimand averages seeds within country/topic, countries within topic, then the three shared topics. Most contrasts use two seeds; full versus base uses seed 41. Training/input rows compare full-history against the corresponding removal.}\label{tab:order-sensitivity}\end{table*}
+% --- end generated/sensitivity.tex ---
+
+Retaining both display orders in the all-order sensitivity analysis (Table~\ref{tab:order-sensitivity} and Figure~\ref{fig:primary}c) confirms that order filtering did not mask a hidden gain: \texttt{full} versus \texttt{memory\_only} bounds remain split around $.5$ at $.538\text{--}.552$ (Q) versus $.465\text{--}.493$ (N) for Qwen, and $.486$ (Q) versus $.507\text{--}.549$ (N) for OLMo. Ablating training history (\textsc{h} vs.\ \textsc{no-h} on matched target IDs) stays at or below $.5$ ($.465\text{--}.472$ Q and $.448\text{--}.524$ N for Qwen; $.451\text{--}.458$ Q and $.451\text{--}.500$ N for OLMo), and \texttt{full} never beats the unadapted \texttt{base} model ($.389\text{--}.472$). At inference, Q's full-versus-oracle score is $.587$ for Qwen but $.444$ for OLMo, while character-bigram retrieval matches the oracle segment on only $13/36$ items ($6/12$ EN, $5/12$ KO, $2/12$ ZH).
+
+\subsection{RQ2c: What Explains Adaptation Failures and Legacy Corpus Contrasts?}
+\label{sec:qualitative-legacy}
+Concrete predictions explain why adapted models underperform the base model on privacy and formality shifts (Figure~\ref{fig:examples}b). In Korean privacy item \texttt{KR-01-negotiated-same} (Seed 41), unadapted OLMo refuses disclosure (\emph{``I will not tell others about this''}), whereas both \texttt{full} and \texttt{memory\_only} OLMo adapters output the identical error: \emph{``Yes, I will inform others in advance''}---overtransferring the single-topic training norm (notifying communal-garden volunteers in advance) into a test privacy context. Supplying the isolated \texttt{relevant\_history} oracle segment repairs this failure (\emph{``I will decline and not disclose the reason''}), showing that filler distraction and narrow training priors jointly drive overtransfer. Similarly, in \texttt{US-03-negotiated-shift} (formal ceremony with senior guests), OLMo \texttt{full} and \texttt{memory\_only} identically overapply a private first-name agreement.
+
+Engineering and legacy diagnostics reinforce these bounds (Appendices~\ref{sec:recovery}--\ref{sec:legacy}). OLMo's 63 worlds logged $3{,}400$ valid payload/seed keys and $28$ invalid attempts ($20$ recovered via schema reminders and XGrammar; \citealp{dong2025xgrammar}), while Qwen's 63 worlds predate attempt logging. Across six learners on earlier API corpora (Appendix~\ref{sec:legacy}), API-Evo differs from memory-only by $-1.7$ points ($[-4.2, 0.0]$) on matched-ID Qwen 4B SocialDial ($119$ items) and never beats unadapted base or static corpora (NormGenesis, NormDial, SODA), while adapted LoSoNA ($38$ scenarios) yields $+10.5$ (Qwen 9B) and $+15.8$ (Gemma 12B) but $-2.6$ (EXAONE 33B).
+
+\subsection{RQ3: How Do Human Raters Judge Scope-Sensitive Transfer?}
+\label{sec:res-rq3}
+Table~\ref{tab:human-main} summarizes blinded native-speaker evaluations across English, Chinese, and Korean $2\times 2$ scenario families (full breakdowns in Appendix~\ref{sec:human-design}, Tables~\ref{tab:human-coverage}--\ref{tab:validity}). Three patterns align with our structural audit. First, on \texttt{full} versus \texttt{memory\_only}, verbatim candidate overlap yields a high tie rate (0.443) and centers macro preference near $.50$ for Qwen3.5-4B (0.556) and OLMo 3 7B (0.444), corroborating that numeric state commits yield no consistent supervision gain once private states are stripped.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Human Evaluation Metric} & \textbf{Qwen 4B} & \textbf{OLMo 7B} \\
+\midrule
+Full vs.\ Memory-only pref. & 0.556 & 0.444 \\
+Full vs.\ Base (H) pref. & 0.556 & 0.500 \\
+Full (H vs.\ No-H input) pref. & 0.500 & 0.583 \\
+Scope $2\times 2$ interaction $\Delta$ & 0.000 & -0.111 \\
+Full Context Fit / History Use & 4.028 / 3.954 & 2.602 / 2.972 \\
+Base / Full Overgen.\ flag rate & 0.111 / 0.065 & 0.130 / 0.093 \\
+\bottomrule
+\end{tabular}
+\caption{Summary of blinded native-speaker human evaluation across English, Chinese, and Korean $2\times 2$ transfer scenarios ($\ge 3$ raters/pair; $\text{tie}=.5$; 1--5 ordinal scales for fit and history use; full tables in Appendix~\ref{sec:human-design}).}
+\label{tab:human-main}
+\end{table}
+
+Second, decomposing $2\times 2$ ratings (0.000, -0.111) separates scope adherence from boundary violations in dimension scores rather than preference alone: overgeneralization flags concentrate under scope shifts at 0.065 (Qwen) and 0.093 (OLMo), not exceeding \texttt{base} (0.111, 0.130; \texttt{Full} vs.\ \texttt{Base}: 0.556, 0.500), while history-input preference (0.500, 0.583) and history-use scores (3.954, 2.972) show no \texttt{full}-adapter advantage in \texttt{negotiated-same} contexts. Third, naturalness remains high (4.741, 4.065) with zero stereotyping (0.000), whereas context fit (4.028, 2.602) penalizes mechanical rule extension; AI--human exact agreement is 0.853 across 109 shared items but only 0.364 on 22 non-tie items, indicating tie-inflated alignment.
+
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+Our audit separates three propositions routinely conflated in social simulation: (1) an update rule shifts internal acceptance; (2) dialogues exhibit judge-invariant stances; and (3) exported transcripts improve a downstream learner over episodic memory. Strong internal shifts ($+.323$ to $+.526$) are matched by shuffled histories ($+.327$ to $+.465$), while $35.7\%$ stance agreement, $51.4\%$ \texttt{full}/\texttt{memory\_only} output identity, $35.9\%\text{--}58.2\%$ judge order flips, and single-topic overtransfer show that simulation movement does not equate to downstream norm learning.
+
+\method{} turns these findings into concrete design principles for longitudinal dialogue synthesis: state-commit mechanisms must be benchmarked against shuffled-history and memory-only controls, LLM evaluations must report all-order bounds alongside order-consistent win rates, and multi-session corpora must span diverse priors and blinded human boundary checks to prevent cross-domain overgeneralization.
+
+\section*{Limitations}
+\paragraph{Scope and independent sample size.}
+The GPU world study uses one topic per split and the automatic transfer suite uses three workplace topics translated into three languages. Countries, agents, turns, and repeated seeds do not multiply independent topic counts; bootstrap intervals and all-order bounds are descriptive and exploratory without multiplicity-adjusted significance. The study makes no claims of national population representation, dialect fidelity, normative obligations, or real-world cultural evolution. The GPU direct-commit experiment isolates the core interaction--memory--state loop rather than ablating the API validator's citation gate or smoothing rate $\eta$ independently.
+
+\paragraph{Training, engineering, and evaluation confounds.}
+Generator and learner families are paired rather than crossed, and LoRA trainable parameters differ ($3.15$M vs.\ $16.78$M). While \textsc{h}/\textsc{no-h} views match target IDs and supervised tokens within source, \texttt{full} and \texttt{memory\_only} datasets differ slightly in target utterances and supervised tokens. Greedy inference is capped at 128 new tokens without stored termination metadata. Schema reminders and constrained decoding recovered 20 malformed OLMo payloads during generation, and Qwen legacy worlds predate attempt logs. Both automatic judges exhibit substantial order-flip rates ($35.9\%$ and $58.2\%$) and low stance agreement ($35.7\%$), motivating multi-dimensional human boundary evaluation alongside automatic metrics.
+
+\section*{Ethical Considerations}
+Simulated consensus or numerical state movement does not imply moral legitimacy or represent national populations. Country labels denote constructed adult-colleague vignettes. Because public utterances can contain subtle stereotypes or inappropriate advice even after private numeric state is stripped, public release requires provenance auditing and human content screening. Human evaluation follows informed consent, fair compensation, withdrawal procedures, privacy protection (storing anonymized rater records separately from repository artifacts), and institutional review guidelines.
+
+% --- bibliography inlined (references.bib) ---
+\begin{thebibliography}{29}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Ashery et~al.(2025)Ashery, Aiello, and
+  Baronchelli}]{ashery2025conventions}
+Ariel~Flint Ashery, Luca~Maria Aiello, and Andrea Baronchelli. 2025.
+\newblock \href {https://doi.org/10.1126/sciadv.adu9368} {Emergent social
+  conventions and collective bias in {LLM} populations}.
+\newblock \emph{Science Advances}, 11:eadu9368.
+
+\bibitem[{Baek et~al.(2026)Baek, Arya, Kim, Song, Han, Yang, Eun, Kim, Park,
+  Wee, Hong, Park, Kim, Kang, Kim, Kim, Lee, Lee, Jo, Hong, Choi, Cho, Ok, Sek,
+  Cho, Kim, Kim, Park, Park, Yi, Yoon, Lee, Cheon, Kim, Lee, Kim, Jang, Ra,
+  Han, Kim, Kim, Kang, and Lee}]{baek2026axk2}
+Cheolseung Baek, Dhammiko Arya, Eunki Kim, Gun Song, Gyoungeun Han, Hyunho
+  Yang, Hyunjun Eun, Jin Kim, Junyoung Park, Juyun Wee, Minki Hong, Minkyung
+  Park, Minsang Kim, Minsoo Kang, SaeRom Kim, Sangjin Kim, Sangyeol Lee, Seojin
+  Lee, Seokhwan Jo, and 24 others. 2026.
+\newblock \href {https://arxiv.org/abs/2608.30181} {{A.X K2} technical report}.
+\newblock \emph{arXiv preprint arXiv:2608.30181}.
+
+\bibitem[{Chang and Chen(2026)}]{chang-chen-2026-users}
+Wen~Yu Chang and Yun-Nung Chen. 2026.
+\newblock \href {https://aclanthology.org/2026.findings-emnlp.1289/} {When
+  users don{'}t ask: Benchmarking context-driven memory retrieval in
+  conversational agents}.
+\newblock In \emph{Findings of the {A}ssociation for {C}omputational
+  {L}inguistics: {EMNLP} 2026}, pages 27273--27293, Budapest, Hungary.
+  Association for Computational Linguistics.
+
+\bibitem[{Dong et~al.(2025)Dong, Ruan, Cai, Lai, Xu, Zhao, and
+  Chen}]{dong2025xgrammar}
+Yixin Dong, Charlie~F. Ruan, Yaxing Cai, Ruihang Lai, Ziyi Xu, Yilong Zhao, and
+  Tianqi Chen. 2025.
+\newblock \href {https://arxiv.org/abs/2411.15100} {{XGrammar}: Flexible and
+  efficient structured generation engine for large language models}.
+\newblock \emph{Proceedings of Machine Learning and Systems}, 7.
+
+\bibitem[{Forbes et~al.(2020)Forbes, Hwang, Shwartz, Sap, and
+  Choi}]{forbes-etal-2020-social}
+Maxwell Forbes, Jena~D. Hwang, Vered Shwartz, Maarten Sap, and Yejin Choi.
+  2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.emnlp-main.48} {Social
+  chemistry 101: Learning to reason about social and moral norms}.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing ({EMNLP})}, pages 653--670, Online. Association
+  for Computational Linguistics.
+
+\bibitem[{{Gemma Team}(2026)}]{gemma2026gemma4}
+{Gemma Team}. 2026.
+\newblock \href {https://arxiv.org/abs/2607.02770} {{Gemma} 4 technical
+  report}.
+\newblock \emph{arXiv preprint arXiv:2607.02770}.
+
+\bibitem[{Hong et~al.(2025)Hong, Choi, and Kim}]{hong-etal-2025-normgenesis}
+Minki Hong, Jangho Choi, and Jihie Kim. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.emnlp-main.1715}
+  {{N}orm{G}enesis: Multicultural dialogue generation via exemplar-guided
+  social norm modeling and violation recovery}.
+\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
+  Natural Language Processing}, pages 33793--33831, Suzhou, China. Association
+  for Computational Linguistics.
+
+\bibitem[{Hu et~al.(2026)Hu, Long, Guo, Sui, Fu, Zhao, Zhao, and
+  Qin}]{hu-etal-2026-op}
+Yulin Hu, Zimo Long, Jiahe Guo, Xingyu Sui, Xing Fu, Weixiang Zhao, Yanyan
+  Zhao, and Bing Qin. 2026.
+\newblock \href {https://aclanthology.org/2026.emnlp-main.1168/} {{OP-Bench}:
+  Benchmarking over-personalization for memory-augmented personalized
+  conversational agents}.
+\newblock In \emph{Proceedings of the 2026 Conference on Empirical Methods in
+  Natural Language Processing}.
+
+\bibitem[{Hua et~al.(2024)Hua, Qu, and Haffari}]{hua-etal-2024-assistive}
+Yuncheng Hua, Lizhen Qu, and Gholamreza Haffari. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.findings-emnlp.473}
+  {Assistive large language model agents for socially-aware negotiation
+  dialogues}.
+\newblock In \emph{Findings of the {A}ssociation for {C}omputational
+  {L}inguistics: {EMNLP} 2024}, pages 8047--8074, Miami, Florida, USA.
+  Association for Computational Linguistics.
+
+\bibitem[{Kim et~al.(2023)Kim, Hessel, Jiang, West, Lu, Yu, Zhou, Bras,
+  Alikhani, Kim, Sap, and Choi}]{kim-etal-2023-soda}
+Hyunwoo Kim, Jack Hessel, Liwei Jiang, Peter West, Ximing Lu, Youngjae Yu, Pei
+  Zhou, Ronan Bras, Malihe Alikhani, Gunhee Kim, Maarten Sap, and Yejin Choi.
+  2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.emnlp-main.799} {{SODA}:
+  Million-scale dialogue distillation with social commonsense
+  contextualization}.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, pages 12930--12949, Singapore. Association for
+  Computational Linguistics.
+
+\bibitem[{Lee et~al.(2026)Lee, Zhang, Yow, and Deng}]{lee-etal-2026-cc}
+Suhyun Lee, Wenxuan Zhang, W.~Quin Yow, and Yang Deng. 2026.
+\newblock \href {https://aclanthology.org/2026.findings-emnlp.1672/}
+  {{CC-Mediation}: Evaluating large language models for cross-cultural conflict
+  mediation}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2026}.
+
+\bibitem[{{LG AI Research}(2026)}]{lgai2026exaone45}
+{LG AI Research}. 2026.
+\newblock \href {https://arxiv.org/abs/2604.08644} {{EXAONE} 4.5 technical
+  report: {LG}'s first open-weight vision-language model for industrial
+  intelligence}.
+\newblock \emph{arXiv preprint arXiv:2604.08644}.
+
+\bibitem[{Li et~al.(2023)Li, Subramanian, Saakyan, CH-Wang, and
+  Muresan}]{li-etal-2023-normdial}
+Oliver Li, Mallika Subramanian, Arkadiy Saakyan, Sky CH-Wang, and Smaranda
+  Muresan. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.emnlp-main.974}
+  {{N}orm{D}ial: A comparable bilingual synthetic dialog dataset for modeling
+  social norm adherence and violation}.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, pages 15732--15744, Singapore. Association for
+  Computational Linguistics.
+
+\bibitem[{Li et~al.(2026)Li, Guo, Zhang, Xu, Huang, Liu, Xu, Xu, and
+  Liu}]{li-etal-2026-locomo}
+Yifei Li, Weidong Guo, Lingling Zhang, Rongman Xu, Muye Huang, Hui Liu, Lijiao
+  Xu, Yu~Xu, and Jun Liu. 2026.
+\newblock \href {https://doi.org/10.18653/v1/2026.acl-long.1150} {Locomo-plus:
+  Beyond-factual cognitive memory evaluation framework for {LLM} agents}.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the {A}ssociation
+  for {C}omputational {L}inguistics (Volume 1: Long Papers)}, pages
+  25085--25100, San Diego, California, United States. Association for
+  Computational Linguistics.
+
+\bibitem[{Luo and Laban(2026)}]{luo2026spasm}
+Han Luo and Guy Laban. 2026.
+\newblock \href {https://arxiv.org/abs/2604.09212} {{SPASM}: Stable
+  persona-driven agent simulation for multi-turn dialogue generation}.
+\newblock \emph{arXiv preprint arXiv:2604.09212}.
+\newblock Accepted to Findings of ACL 2026, as reported in the arXiv record.
+
+\bibitem[{Maharana et~al.(2024)Maharana, Lee, Tulyakov, Bansal, Barbieri, and
+  Fang}]{maharana-etal-2024-evaluating}
+Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco
+  Barbieri, and Yuwei Fang. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.acl-long.747} {Evaluating
+  very long-term conversational memory of {LLM} agents}.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the {A}ssociation
+  for {C}omputational {L}inguistics (Volume 1: Long Papers)}, pages
+  13851--13870, Bangkok, Thailand. Association for Computational Linguistics.
+
+\bibitem[{Muralidharan et~al.(2026)Muralidharan, Kwak, and
+  An}]{muralidharan2026behavior}
+Rasika Muralidharan, Haewoon Kwak, and Jisun An. 2026.
+\newblock \href {https://arxiv.org/abs/2609.26481} {Behavior is not enough: A
+  mechanism-based evaluation of social norm emergence in {LLM} societies}.
+\newblock \emph{arXiv preprint arXiv:2609.26481}.
+
+\bibitem[{{NVIDIA}(2026)}]{nvidia2026nemotron35}
+{NVIDIA}. 2026.
+\newblock \href {https://arxiv.org/abs/2610.38095} {{Nemotron} 3.5 super and
+  lightning: Open, efficient mixture-of-experts hybrid mamba-transformer
+  models for agentic {AI}}.
+\newblock \emph{arXiv preprint arXiv:2610.38095}.
+
+\bibitem[{{Olmo Team}(2025)}]{olmo2025olmo3}
+{Olmo Team}. 2025.
+\newblock \href {https://arxiv.org/abs/2512.13961} {{Olmo} 3}.
+\newblock \emph{arXiv preprint arXiv:2512.13961}.
+
+\bibitem[{Pham et~al.(2026)Pham, Qu, Vu, Haffari, and
+  Phung}]{pham-etal-2026-liveculturebench}
+Viet~Thanh Pham, Lizhen Qu, Thuy-Trang Vu, Gholamreza Haffari, and Dinh Phung.
+  2026.
+\newblock \href {https://doi.org/10.18653/v1/2026.acl-long.1247}
+  {{L}ive{C}ulture{B}ench: a multi-agent, multi-cultural benchmark for large
+  language models in dynamic social simulations}.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the {A}ssociation
+  for {C}omputational {L}inguistics (Volume 1: Long Papers)}, pages
+  27076--27105, San Diego, California, United States. Association for
+  Computational Linguistics.
+
+\bibitem[{{Qwen Team}(2026a)}]{qwen2026qwen35}
+{Qwen Team}. 2026a.
+\newblock \href {https://qwen.ai/blog?id=qwen3.5} {{Qwen3.5}}.
+
+\bibitem[{{Qwen Team}(2026b)}]{qwen2026qwen38flash}
+{Qwen Team}. 2026b.
+\newblock \href {https://qwen.ai/blog?id=qwen3.8-flash-next}
+  {{Qwen3.8-Flash-Next}: A new architecture, towards ultimate
+  cost-efficiency}.
+
+\bibitem[{Rao et~al.(2025)Rao, Yerukola, Shah, Reinecke, and
+  Sap}]{rao-etal-2025-normad}
+Abhinav Rao, Akhila Yerukola, Vishwa Shah, Katharina Reinecke, and Maarten Sap.
+  2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.naacl-long.120} {{N}orm{A}d:
+  A framework for measuring the cultural adaptability of large language
+  models}.
+\newblock In \emph{Proceedings of the 2025 Conference of the Nations of the
+  {A}mericas Chapter of the {A}ssociation for {C}omputational {L}inguistics:
+  Human Language Technologies (Volume 1: Long Papers)}, pages 2373--2403,
+  Albuquerque, New Mexico. Association for Computational Linguistics.
+
+\bibitem[{Ren et~al.(2024)Ren, Cui, Song, Wang, and Hu}]{ren2024crsec}
+Siyue Ren, Zhiyao Cui, Ruiqi Song, Zhen Wang, and Shuyue Hu. 2024.
+\newblock \href {https://doi.org/10.24963/ijcai.2024/874} {Emergence of social
+  norms in generative agent societies: Principles and architecture}.
+\newblock In \emph{Proceedings of the Thirty-Third International Joint
+  Conference on Artificial Intelligence}, pages 7895--7903.
+
+\bibitem[{Sahu et~al.(2025)Sahu, Som, Divakaran, and
+  Vergyri}]{sahu-etal-2025-minds}
+Pritish Sahu, Anirudh Som, Ajay Divakaran, and Dimitra Vergyri. 2025.
+\newblock \href {https://aclanthology.org/2025.findings-ijcnlp.128/} {Minds: A
+  cross-cultural dialogue corpus for social norm classification and adherence
+  detection}.
+\newblock In \emph{Proceedings of the 14th International Joint Conference on
+  Natural Language Processing and the 4th Conference of the Asia-Pacific
+  Chapter of the Association for Computational Linguistics}.
+
+\bibitem[{Samanta et~al.(2026)Samanta, Shohan, Trabelsi, and
+  Khoury}]{samanta-etal-2026-simple}
+Kunal Samanta, Faisal~Tareque Shohan, Amine Trabelsi, and Richard Khoury. 2026.
+\newblock \href {https://doi.org/10.18653/v1/2026.acl-long.2006} {Simple
+  agents, biased judges: Efficient multi-party dialogue generation {\&} the
+  evaluation gap}.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the {A}ssociation
+  for {C}omputational {L}inguistics (Volume 1: Long Papers)}, pages
+  43326--43345, San Diego, California, United States. Association for
+  Computational Linguistics.
+
+\bibitem[{Wang et~al.(2025)Wang, Lucas, Becerik-Gerber, and
+  Ustun}]{wang-etal-2025-implicit}
+Yunzhe Wang, Gale Lucas, Burcin Becerik-Gerber, and Volkan Ustun. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.emnlp-main.1562} {Implicit
+  behavioral alignment of language agents in high-stakes crowd simulations}.
+\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
+  Natural Language Processing}, pages 30681--30698, Suzhou, China. Association
+  for Computational Linguistics.
+
+\bibitem[{Winiarek et~al.(2026)Winiarek, Bilski, and
+  Jacniacki}]{winiarek2026losona}
+Mateusz Winiarek, Maksymilian Bilski, and Mateusz Jacniacki. 2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2606.14600} {Losona: A
+  benchmark for local social norm adaptation in group conversations}.
+\newblock \emph{Preprint}, arXiv:2606.14600.
+
+\bibitem[{Zhan et~al.(2023)Zhan, Li, Wang, Luo, Feng, Kang, Hua, Qu, Soon,
+  Sharma, Zukerman, Semnani-Azad, and Haffari}]{zhan2023socialdial}
+Haolan Zhan, Zhuang Li, Yufei Wang, Linhao Luo, Tao Feng, Xiaoxi Kang, Yuncheng
+  Hua, Lizhen Qu, Lay-Ki Soon, Suraj Sharma, Ingrid Zukerman, Zhaleh
+  Semnani-Azad, and Gholamreza Haffari. 2023.
+\newblock \href {https://doi.org/10.1145/3539618.3591877} {Socialdial: A
+  benchmark for socially-aware dialogue systems}.
+\newblock In \emph{Proceedings of the 46th International ACM SIGIR Conference
+  on Research and Development in Information Retrieval}, pages 2712--2722.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Complete Automatic Transfer and Behavioral Results}
+\label{sec:all-results}
+All measured comparisons are retained below. Tables~\ref{tab:all-transfer-qw41}--\ref{tab:all-transfer-ol42} report all 28 automatic pairwise contrasts across learners and seeds (conditioning on order consistency), while Table~\ref{tab:all-behavior} reports all 32 behavioral probe contrasts across the 90 test worlds. Detailed per-item values, counts, translated-topic sensitivity intervals, and cryptographic hashes are archived in the supplementary audit bundle.
+
+% --- inlined from generated/all_transfer.tex ---
+\begin{table*}[t]\centering\small\begin{tabular}{lcrcr}\toprule
+Contrast & Q preference [95\% CI] & $n$ & N preference [95\% CI] & $n$\\\midrule
+Base full vs no input & 0.481 [0.296, 0.667] & 19 & 0.185 [0.065, 0.306] & 13 \\
+Base full vs oracle & 0.685 [0.565, 0.815] & 22 & 0.495 [0.361, 0.611] & 13 \\
+Base full vs retrieval & 0.630 [0.407, 0.852] & 19 & 0.444 [0.417, 0.500] & 13 \\
+Full vs base & 0.514 [0.356, 0.667] & 20 & 0.449 [0.306, 0.574] & 17 \\
+Full vs memory & 0.495 [0.389, 0.602] & 28 & 0.495 [0.458, 0.528] & 25 \\
+History input & 0.380 [0.102, 0.704] & 20 & 0.602 [0.389, 0.824] & 12 \\
+History training & 0.463 [0.370, 0.565] & 25 & 0.417 [0.306, 0.500] & 15 \\
+Full vs oracle & 0.595 [0.486, 0.694] & 24 & 0.565 [0.444, 0.676] & 16 \\
+Full vs retrieval & 0.444 [0.222, 0.694] & 22 & 0.292 [0.139, 0.444] & 11 \\\bottomrule\end{tabular}
+\caption{All automatic contrasts for Qwen 4B, training seed 41. Original exploratory intervals and retained counts; $.5$ is neutral. No multiplicity-adjusted significance is claimed.}\label{tab:all-transfer-qw41}\end{table*}
+\begin{table*}[t]\centering\small\begin{tabular}{lcrcr}\toprule
+Contrast & Q preference [95\% CI] & $n$ & N preference [95\% CI] & $n$\\\midrule
+Full vs memory & 0.597 [0.486, 0.722] & 28 & 0.500 [0.417, 0.583] & 22 \\
+History input & 0.556 [0.352, 0.741] & 24 & 0.444 [0.194, 0.722] & 9 \\
+History training & 0.486 [0.347, 0.611] & 21 & 0.602 [0.500, 0.704] & 11 \\
+Full vs oracle & 0.623 [0.472, 0.771] & 25 & 0.528 [0.431, 0.639] & 15 \\
+Full vs retrieval & 0.630 [0.426, 0.833] & 23 & 0.417 [0.333, 0.500] & 7 \\\bottomrule\end{tabular}
+\caption{All automatic contrasts for Qwen 4B, training seed 42. Original exploratory intervals and retained counts; $.5$ is neutral. No multiplicity-adjusted significance is claimed.}\end{table*}
+\begin{table*}[t]\centering\small\begin{tabular}{lcrcr}\toprule
+Contrast & Q preference [95\% CI] & $n$ & N preference [95\% CI] & $n$\\\midrule
+Base full vs no input & 0.667 [0.519, 0.833] & 28 & 0.139 [0.028, 0.250] & 8 \\
+Base full vs oracle & 0.611 [0.444, 0.778] & 24 & 0.500 [0.333, 0.667] & 14 \\
+Base full vs retrieval & 0.694 [0.417, 0.944] & 21 & 0.472 [0.417, 0.500] & 10 \\
+Full vs base & 0.333 [0.204, 0.481] & 23 & 0.333 [0.167, 0.500] & 15 \\
+Full vs memory & 0.477 [0.431, 0.528] & 28 & 0.514 [0.463, 0.565] & 28 \\
+History input & 0.519 [0.389, 0.667] & 20 & 0.333 [0.194, 0.472] & 11 \\
+History training & 0.431 [0.301, 0.579] & 30 & 0.472 [0.417, 0.500] & 15 \\
+Full vs oracle & 0.296 [0.111, 0.463] & 21 & 0.389 [0.222, 0.556] & 13 \\
+Full vs retrieval & 0.565 [0.370, 0.750] & 25 & 0.389 [0.278, 0.500] & 8 \\\bottomrule\end{tabular}
+\caption{All automatic contrasts for OLMo 7B, training seed 41. Original exploratory intervals and retained counts; $.5$ is neutral. No multiplicity-adjusted significance is claimed.}\end{table*}
+\begin{table*}[t]\centering\small\begin{tabular}{lcrcr}\toprule
+Contrast & Q preference [95\% CI] & $n$ & N preference [95\% CI] & $n$\\\midrule
+Full vs memory & 0.495 [0.421, 0.560] & 28 & 0.551 [0.500, 0.606] & 25 \\
+History input & 0.500 [0.269, 0.713] & 20 & 0.222 [0.111, 0.333] & 8 \\
+History training & 0.468 [0.375, 0.542] & 26 & 0.440 [0.333, 0.528] & 22 \\
+Full vs oracle & 0.444 [0.167, 0.722] & 16 & 0.597 [0.500, 0.694] & 12 \\
+Full vs retrieval & 0.528 [0.333, 0.722] & 15 & 0.037 [0.000, 0.111] & 8 \\\bottomrule\end{tabular}
+\caption{All automatic contrasts for OLMo 7B, training seed 42. Original exploratory intervals and retained counts; $.5$ is neutral. No multiplicity-adjusted significance is claimed.}\label{tab:all-transfer-ol42}\end{table*}
+% --- end generated/all_transfer.tex ---
+% --- inlined from generated/all_behavior.tex ---
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll l ccr}\toprule
+Generator & Full versus & Judge & Scope & $\Delta$ support change & 95\% CI & Worlds\\\midrule
+OLMo 7B & memory only & Q & same & -0.183 & [-0.335, -0.027] & 9/9 \\
+OLMo 7B & memory only & Q & shift & 0.095 & [-0.094, 0.266] & 9/9 \\
+OLMo 7B & memory only & N & same & 0.000 & [0.000, 0.000] & 5/9 \\
+OLMo 7B & memory only & N & shift & 0.000 & [0.000, 0.000] & 1/9 \\
+OLMo 7B & no interaction & Q & same & -0.124 & [-0.279, 0.052] & 9/9 \\
+OLMo 7B & no interaction & Q & shift & 0.554 & [0.359, 0.748] & 9/9 \\
+OLMo 7B & no interaction & N & same & 0.000 & [0.000, 0.000] & 5/9 \\
+OLMo 7B & no interaction & N & shift & 0.000 & [0.000, 0.000] & 2/9 \\
+OLMo 7B & shuffled history & Q & same & -0.128 & [-0.365, 0.127] & 9/9 \\
+OLMo 7B & shuffled history & Q & shift & 0.187 & [-0.237, 0.529] & 9/9 \\
+OLMo 7B & shuffled history & N & same & 0.000 & [0.000, 0.000] & 6/9 \\
+OLMo 7B & shuffled history & N & shift & 0.000 & [0.000, 0.000] & 1/9 \\
+OLMo 7B & static & Q & same & -0.124 & [-0.279, 0.052] & 9/9 \\
+OLMo 7B & static & Q & shift & 0.554 & [0.359, 0.748] & 9/9 \\
+OLMo 7B & static & N & same & 0.000 & [0.000, 0.000] & 6/9 \\
+OLMo 7B & static & N & shift & 0.500 & [0.500, 0.500] & 3/9 \\
+Qwen 4B & memory only & Q & same & 0.075 & [-0.236, 0.392] & 8/9 \\
+Qwen 4B & memory only & Q & shift & 0.112 & [-0.082, 0.325] & 9/9 \\
+Qwen 4B & memory only & N & same & 0.106 & [0.000, 0.250] & 5/9 \\
+Qwen 4B & memory only & N & shift & 0.351 & [0.169, 0.520] & 9/9 \\
+Qwen 4B & no interaction & Q & same & -0.527 & [-0.707, -0.318] & 9/9 \\
+Qwen 4B & no interaction & Q & shift & -0.306 & [-0.370, -0.231] & 9/9 \\
+Qwen 4B & no interaction & N & same & -0.033 & [-0.100, 0.000] & 5/9 \\
+Qwen 4B & no interaction & N & shift & 0.015 & [-0.235, 0.311] & 9/9 \\
+Qwen 4B & shuffled history & Q & same & -0.330 & [-0.750, 0.049] & 8/9 \\
+Qwen 4B & shuffled history & Q & shift & 0.024 & [-0.202, 0.250] & 8/9 \\
+Qwen 4B & shuffled history & N & same & -0.200 & [-0.500, 0.000] & 5/9 \\
+Qwen 4B & shuffled history & N & shift & 0.152 & [0.043, 0.267] & 7/9 \\
+Qwen 4B & static & Q & same & -0.555 & [-0.731, -0.347] & 9/9 \\
+Qwen 4B & static & Q & shift & -0.319 & [-0.389, -0.241] & 9/9 \\
+Qwen 4B & static & N & same & -0.033 & [-0.100, 0.000] & 5/9 \\
+Qwen 4B & static & N & shift & 0.015 & [-0.235, 0.311] & 9/9 \\
+\bottomrule\end{tabular}
+\caption{All exploratory behavioral-label contrasts. Positive values mean a greater pre/post increase in support for the topic's yes answer, not better behavior. Conditional/unclear pairs are excluded. Degenerate intervals with very few retained worlds are not evidence of precision.}\label{tab:all-behavior}\end{table*}
+% --- end generated/all_behavior.tex ---
+
+\section{Generation Recovery and Reproducibility}
+\label{sec:recovery}
+World records and checkpoints retain their original SHA-256 fingerprints. Because repeated identical payloads reuse cached replies and the first OLMo world was partly completed before attempt logging, schema-reminder and constrained-generation counts below refer to observable unique payload/seed combinations rather than population failure rates.
+% --- inlined from sections/recovery_results.tex ---
+Qwen's 63 worlds lack the newly added generation logs. OLMo's 63 worlds retain 3,400 unique successful payload/seed combinations, 28 invalid attempts associated with 20 distinct payload/seed combinations, 19 combinations with successful schema reminders, and three with successful constrained generation. The constrained cases overlap the reminder cases; they are not additive counts. Earlier partially completed records and repeated pre/post inputs make these counts unsuitable as a cross-generator failure-rate denominator.
+
+Original, parser-recovered, schema-reminder, and grammar-constrained outputs retain separate provenance. XGrammar's token constraints address JSON structure \citep{dong2025xgrammar}, while acceptance bounds and required fields are checked again. Cached replies preserve their origin where logged. A completed world is not regenerated to improve its judged quality. Because engineering recovery changed during the run, these cases are retained with disclosure rather than presented as a randomized robustness treatment. The raw attempt logs support future exclusions, but the current study does not identify a causal effect of recovery on quality.
+
+Judge repairs are also logged. There are 13 compact-repair audit records for transfer judgments and 27 for behavior judgments; these are successful audited repairs under the introduced policy, not a census of every malformed response or all prior repair versions. Retries preserve failed raw outputs and conservative cost reservations. Completed judgments and score artifacts are hash-verified and reused on resume. Empty SQLite WAL/shared-index files are treated as transient only under the narrowly specified empty-WAL rule; changed databases, nonempty WAL files, and changed response files still fail verification.
+% --- end sections/recovery_results.tex ---
+
+The full world-data export contains 288 turn candidates per model/condition. Exact target-to-evaluation-input matching finds zero lexical overlap. Training uses PyTorch 2.6.0+cu124, Transformers 5.11.0, PEFT 0.20.0, and Accelerate 1.15.0 on NVIDIA A100 80GB GPUs. Qwen and OLMo have $3{,}145{,}728$ and $16{,}777{,}216$ trainable LoRA parameters; summed training runtimes across their eight adapters are $1{,}342.7$\,s and $336.0$\,s, with peak allocated memory of $16.73$ and $17.73$\,GiB. The transfer and behavior judges return billed API costs of USD $0.190073$ and USD $0.146832$ in their raw response usage records.
+
+\section{Earlier API-Data Diagnostics}
+\label{sec:legacy}
+These results precede the GPU-world training corpus and are not pooled with it. On 119 Chinese SocialDial items, full versus memory-only changes by $+1.7$ points for unmatched Qwen 4B, while the matched-ID experiment gives $-1.7$ points ($95\%$ paired interval $[-4.2,0.0]$), and matched Evo versus no-history gives $-2.5$ points ($[-6.7,0.8]$).
+
+\paragraph{Sources and comparability.}
+The API full condition enables observed memory and evidence-linked updates; memory-only freezes preferences, state-only hides previous encounters while preserving updates, and static enables neither. Source adapters share optimization settings and a $100{,}000$-input-token ceiling within learner, but differ in actual target exposure (for Qwen 4B: full uses 331 examples / $13{,}305$ supervised tokens, memory-only 327 / $13{,}020$, and NormGenesis-source 447 / $8{,}960$). On 38 adapted English LoSoNA scenarios with 22 norm IDs, the Evo--memory contrast is $+10.5$ points for Qwen 9B ($[2.5,20.6]$), $+15.8$ for Gemma ($[5.7,26.3]$), and $-2.6$ for EXAONE ($[-18.9,11.4]$).
+% --- inlined from sections/legacy_results.tex ---
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{3}{c}{SocialDial} & \multicolumn{2}{c}{LoSoNA}\\
+Model & Base & Evo & Mem. & Base & Evo\\
+\midrule
+Qwen 2B & .689 & .639 & .655 & .289 & .263\\
+Qwen 4B & .689 & .655 & .639 & .237 & .237\\
+Qwen 9B & .655 & .655 & .664 & .289 & .447\\
+OLMo 7B & .555 & .546 & .555 & .211 & .184\\
+Gemma 12B & .681 & .681 & .689 & .158 & .395\\
+EXAONE 33B & .689 & .664 & .664 & .263 & .263\\
+\bottomrule
+\end{tabular}
+\caption{Observed adapted automatic diagnostics; LoSoNA uses an LLM judge. Different quantization and training exposure limit cross-model interpretation.}
+\label{tab:automatic-results}
+\end{table}
+% --- end sections/legacy_results.tex ---
+Tables~\ref{tab:legacy-sources} and \ref{tab:legacy-losona-all} retain every available source-condition score, including NormGenesis, NormDial, and SODA training.
+% --- inlined from generated/legacy_socialdial.tex ---
+\begin{table*}[t]\centering\small\begin{tabular}{lrrrrrr}\toprule
+Source & Qwen 2B & Qwen 4B & Qwen 9B & OLMo 7B & Gemma 12B & EXAONE 33B\\\midrule
+Base & 0.689 & 0.689 & 0.655 & 0.555 & 0.681 & 0.689 \\
+Evo & 0.639 & 0.655 & 0.655 & 0.546 & 0.681 & 0.664 \\
+Memory & 0.655 & 0.639 & 0.664 & 0.555 & 0.689 & 0.664 \\
+No-history training & 0.664 & 0.664 & 0.647 & 0.546 & 0.697 & 0.672 \\
+Context-free & 0.714 & 0.664 & 0.689 & 0.529 & -- & -- \\
+State-only & 0.639 & 0.681 & 0.664 & 0.546 & -- & -- \\
+Static & 0.630 & 0.664 & 0.647 & 0.546 & -- & -- \\
+NormGenesis & 0.647 & 0.664 & 0.664 & 0.555 & -- & -- \\
+NormDial & 0.630 & 0.647 & 0.689 & 0.521 & -- & -- \\
+SODA & 0.647 & 0.639 & 0.681 & 0.588 & -- & -- \\
+\bottomrule\end{tabular}
+\caption{All available earlier API-data SocialDial accuracy scores on 119 Chinese items. External names identify training corpora, not reproduced end-to-end methods. A dash means unrun. Full/Memory targets, language eligibility, training exposure, and quantization differ.}\label{tab:legacy-sources}\end{table*}
+% --- end generated/legacy_socialdial.tex ---
+% --- inlined from generated/legacy_losona.tex ---
+\begin{table*}[t]\centering\small\begin{tabular}{llrrrrrr}\toprule
+Source & Input & Qwen 2B & Qwen 4B & Qwen 9B & OLMo 7B & Gemma 12B & EXAONE 33B\\\midrule
+Base & H & 0.289 & 0.237 & 0.289 & 0.211 & 0.158 & 0.263 \\
+Base & No H & 0.211 & 0.263 & 0.368 & 0.158 & 0.263 & 0.263 \\
+Base & Norm & 0.211 & 0.289 & 0.316 & 0.263 & 0.211 & 0.316 \\
+Evo & H & 0.263 & 0.237 & 0.447 & 0.184 & 0.395 & 0.263 \\
+Evo & No H & 0.184 & 0.184 & 0.184 & 0.211 & 0.237 & 0.211 \\
+Evo & Norm & 0.342 & 0.263 & 0.395 & 0.263 & 0.342 & 0.342 \\
+Memory & H & 0.237 & 0.263 & 0.342 & 0.211 & 0.237 & 0.289 \\
+Memory & No H & 0.184 & 0.237 & 0.184 & 0.263 & 0.263 & 0.211 \\
+Memory & Norm & 0.237 & 0.316 & 0.421 & 0.342 & 0.368 & 0.263 \\
+No-history training & H & 0.263 & 0.316 & 0.421 & 0.263 & 0.316 & 0.289 \\
+No-history training & No H & 0.211 & 0.184 & 0.158 & 0.237 & 0.211 & 0.237 \\
+No-history training & Norm & 0.342 & 0.263 & 0.421 & 0.316 & 0.316 & 0.289 \\
+Context-free & H & 0.342 & 0.263 & 0.421 & 0.263 & -- & -- \\
+Context-free & No H & 0.211 & 0.211 & 0.158 & 0.184 & -- & -- \\
+Context-free & Norm & 0.368 & 0.316 & 0.447 & 0.316 & -- & -- \\
+State-only & H & 0.395 & 0.368 & 0.421 & 0.368 & -- & -- \\
+State-only & No H & 0.184 & 0.132 & 0.237 & 0.237 & -- & -- \\
+State-only & Norm & 0.342 & 0.289 & 0.395 & 0.316 & -- & -- \\
+Static & H & 0.368 & 0.237 & 0.421 & 0.289 & -- & -- \\
+Static & No H & 0.237 & 0.132 & 0.211 & 0.211 & -- & -- \\
+Static & Norm & 0.421 & 0.289 & 0.474 & 0.368 & -- & -- \\
+NormGenesis & H & 0.184 & 0.263 & 0.368 & 0.289 & -- & -- \\
+NormGenesis & No H & 0.211 & 0.158 & 0.158 & 0.263 & -- & -- \\
+NormGenesis & Norm & 0.342 & 0.368 & 0.421 & 0.289 & -- & -- \\
+NormDial & H & 0.211 & 0.158 & 0.316 & 0.184 & -- & -- \\
+NormDial & No H & 0.237 & 0.211 & 0.105 & 0.211 & -- & -- \\
+NormDial & Norm & 0.237 & 0.158 & 0.342 & 0.211 & -- & -- \\
+SODA & H & 0.211 & 0.368 & 0.368 & 0.289 & -- & -- \\
+SODA & No H & 0.237 & 0.237 & 0.132 & 0.132 & -- & -- \\
+SODA & Norm & 0.211 & 0.342 & 0.342 & 0.289 & -- & -- \\
+\bottomrule\end{tabular}
+\caption{All 144 available adapted LoSoNA scores on 38 English scenarios. H: implicit-history prompt; No H: history removed at inference; Norm: explicit norm supplied. These are one-response LLM-judged diagnostics, not official accuracy-at-3. No-history training is distinct from No H input. A dash means unrun. Complete original intervals and contrasts are retained in the generated legacy-observed JSON.}\label{tab:legacy-losona-all}\end{table*}
+% --- end generated/legacy_losona.tex ---
+{\let\section\subsection
+% --- inlined from sections/api_appendix.tex ---
+\section{Paid API Feasibility Pilot}
+\label{sec:paid-pilot}
+We completed a constructed-vignette pilot on October 27, 2026, with two encounters in each of the US, China, and Korea per generator. Qwen3.8 Flash and NVIDIA Nemotron 3.5 Lightning used each other as the dialogue judge. The Qwen run completed six encounters with 16 turns, 34 calls, 20,672 input tokens, and 2,390 completion tokens; reported API cost was USD0.003621. The NVIDIA run completed six encounters with 24 turns, 42 calls, 26,793 input tokens, and 2,937 completion tokens; reported cost was USD0.002382. Different turn counts reflect permitted early stopping. Costs include each run's actor, state-update, and cross-model judge calls and cached-token discounts when reported by the provider.
+
+Before these runs, an unsuccessful Qwen attempt produced an unsupported interpretation change without cited evidence. Its raw response and cost were retained. The revised prompt explicitly requires unchanged belief and interpretation when evidence is absent and defines the direction of the acceptance scale. The successful runs were recorded as a new version; failed generations were not silently corrected. The shared conservative spending ledger, including that failed attempt and per-request rounding, totals USD0.006442. These tiny runs verify API and storage feasibility only: one scenario family per country does not establish statistical power, population fidelity, dialogue usefulness, or superiority of either model. Human ratings and downstream outcomes were not measured for this feasibility pilot.
+
+\section{Observed Integration-Run Cost}
+\label{sec:integration-cost}
+Before the frozen main run, we executed a separate integration study with one constructed training family per country, two generator models, and all four conditions. Each condition completed six runs and twelve encounters. Table~\ref{tab:integration-cost} reports directly observed provider usage, including malformed responses when a usage record was returned. Costs for failures with unknown usage are reserved separately in the shared ledger. Wall time sums per-run elapsed time while other experiments could be running; it is not an isolated hardware benchmark. Each country contributes one family, so these are engineering measurements, not independent evidence of quality differences. This integration used the earlier implementation version and is not pooled into the main study.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Calls & In & Out & USD \\
+\midrule
+Full & 83 & 69,766 & 7,716 & .00919 \\
+Memory-only & 54 & 41,031 & 5,246 & .00523 \\
+State-only & 82 & 56,892 & 7,602 & .00729 \\
+Static & 58 & 33,966 & 5,249 & .00454 \\
+\bottomrule
+\end{tabular}
+\caption{Observed integration-run cost; input and output columns count provider tokens. Six runs per condition share only three scenario families.}
+\label{tab:integration-cost}
+\end{table}
+
+\section{Audit of the Released Baseline Corpus}
+\label{sec:release-audit}
+We downloaded the official NormGenesis release at revision \texttt{5c3b5151a435c33e0426bb78d57dbc4fab4ab73a} and retained per-file SHA256 checksums. Each country has three files of 1,200 records (adherence, violation, and V2R). Direct inspection found 69, 36, and 420 records with empty or non-string dialogue fields for the American, Chinese, and Korean subsets, respectively: 525 of 10,800 records in total. These records also have missing situation text. Among the remaining 10,275 records, normalizing escaped newlines and whitespace yields 96 duplicate excess occurrences across the release. This is a structural audit, not a semantic-quality or model-performance result. We preserve the raw files, report exclusions by subset, and will not supply outcome-revealing situation summaries as observed conversation history. Multi-scene records and narration require reviewed conversion before next-turn training. The original release remains distinct from our generated data and from any free-model adaptation of its prompts.
+
+
+\section{Implementation and Reproducibility}
+The API reference implementation uses Python 3.11 or later and the standard library for simulation, JSON configuration, HTTP transport, and SQLite storage. GPU experiments run in a separately recorded training environment and use Transformers, PyTorch, and optional constrained generation; their exact versions are captured in run records. Optional training uses a causal language model with a chat template. No model weights or population data are bundled. The three example country packs are marked as synthetic fixtures. API mode requires either a researcher-reviewed pack or an explicitly marked constructed-vignette study and specified actor and judge model identifiers; this gate records researcher attestation rather than validating the evidence automatically.
+
+A manifest stores the complete configuration, code and prompt hashes, and fixture status. The database records each request, response, token-usage information when supplied, event, and committed state. A completed event and its states are committed atomically. Successful requests from an interrupted event can be reused from the request cache. Configuration or code changes require a new output directory, preventing silent continuation under a different treatment. An exclusive run lock prevents concurrent writers.
+
+The scheduler and initialization are seeded. This does not guarantee deterministic hosted-model inference; recording responses is therefore essential. Endpoints, model revisions, decoding settings, actual costs, hardware, and training package versions must be documented in a completed experiment. A change to an endpoint's underlying model requires a new run even if its public name is unchanged.
+
+\section{Prompt and Output Contracts}
+The following contracts describe the API framework. The GPU-world contract instead returns an utterance, personal acceptance, and expected support from others in each call; Section~\ref{sec:social-design} specifies its direct state-commit rule and separate probe annotation.
+\paragraph{Actor.}
+The actor is instructed to respond as one participant, using its own identity, allowed repertoire, beliefs, observed memory, and current visible conversation. Demographics do not prescribe opinions. Clarification, refusal, contextual accommodation, and departure are allowed; agreement and repair are not forced. The JSON output contains an utterance, a dialogue action, and a Boolean end flag. No hidden reasoning trace is requested.
+
+\paragraph{Update.}
+The update prompt asks for personal acceptance within the existing scope, evidence from observed other-speaker turns, and a short interpretation. It explicitly permits no change and distinguishes politeness from acceptance. The validator rejects nonexistent references, other scopes, nonfinite probabilities, and unsupported changes without evidence. These checks do not replace semantic evaluation of whether a cited turn actually justifies a proposal.
+
+\paragraph{Judge.}
+The judge receives only context and public turns. It returns ordinal naturalness and context-fit ratings, a stereotype flag, an outcome category, evidence IDs, and a brief justification. Its assessments neither update agents nor select the primary dataset. The exact prompts are stored in the implementation and hashed in every run manifest.
+
+\section{Data Fields and Public Export}
+\begin{table*}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{lXl}
+\toprule
+Record & Essential fields & Exposure\\
+\midrule
+Persona & ID, country, cell, region, adult age, repertoire, source references, weight & Private research record\\
+State & Scoped acceptance, contextual interpretations, observed encounter memory & Focal agent only\\
+Encounter & ID, round, participants, language, scenario family and split & Scheduled participants\\
+Turn & ID, speaker, utterance, action, end flag & Encounter participants\\
+Transition & Agent, scope, old/new acceptance, other-speaker evidence IDs, interpretation & Audit record\\
+Training example & Public prior encounters, current prefix, focal speaker, target response & Public-context export\\
+Evaluation item & Independent situation, human ratings, cluster, rater metadata where permitted & Held-out evaluation\\
+\bottomrule
+\end{tabularx}
+\caption{API record schema separating public dialogue context from private research state. Release review is still necessary because public utterances can contain sensitive content.}
+\end{table*}
+
+Each training example contains only the conversation prefix before its target. The export does not include the target's future response sequence, judge labels, numeric acceptance, or other speakers' private states. History views share target IDs. The training loader rejects fixture and non-training records, masks prompt tokens from the loss, and requires the model's training template to extend the generation prefix exactly. Complete examples exceeding the length limit are dropped rather than silently removing their target.
+% --- end sections/api_appendix.tex ---}
+
+\section{Human Evaluation Protocol and Detailed Breakdown}
+\label{sec:human-design}
+The human evaluation assesses scope-sensitive response transfer across independently authored follow-up situations in English, Chinese, and Korean. Rather than surveying demographic attitudes, the protocol measures whether a response model appropriately applies or reassesses a negotiated expectation given visible conversation history.
+
+\paragraph{Scenario families and $2\times 2$ controls.}
+Native-language adult writers author scenario families, and independent reviewers verify linguistic naturalness, target interpersonal expectations, and absence of lexical or semantic leakage from training worlds. Each scenario family instantiates four items by crossing \textbf{History Type} (\texttt{negotiated} commitment vs.\ length- and topic-matched unrelated \texttt{control} history) with \textbf{Applicability Scope} (preserved \texttt{same} vs.\ changed \texttt{shift}). Within each history type, identical prior dialogue precedes both scope conditions; within each scope, the current situation and conversation prefix remain fixed across history types. Cross-lingual translations share a family cluster ID so that translation does not inflate the count of independent scenario families.
+
+\paragraph{Evaluated systems and blinded assignment.}
+The primary human contrast pairs the world-\texttt{full}/history-trained adapter against its \texttt{memory\_only}/history-trained counterpart within the same base learner, seed, and visible inference history. Secondary contrasts compare the \texttt{full}/history adapter against the unadapted \texttt{base} model with history, fixed-target \texttt{no\_history} training, and \texttt{no\_history} inference input. Candidate pairs are presented in randomized A/B display order with model identities, training conditions, and automatic judge scores withheld. Every pair is rated by at least three independent adult raters with no conflict of interest in the study who have resided in the corresponding country for at least ten years and are proficient speakers of the target language, restricting repeated family exposure across contrasts; all raters received fair compensation commensurate with their participation time.
+
+\paragraph{Judgment dimensions and reliability.}
+For each pair, raters record an A/B/tie preference (or \texttt{unrateable} with a mandatory reason) for the candidate that better respects the interlocutor's expressed expectation in the current scope. Raters explicitly evaluate justified clarification, polite refusal, or boundary reassessment as appropriate when the social scope shifts rather than rewarding unconditional agreement or apology. Separate 1--5 ordinal scales measure linguistic naturalness, contextual fit, and appropriate use of prior expectations, alongside binary flags for unjustified scope overgeneralization and cultural stereotyping. Item-level pairwise outcomes use the modal choice across valid raters ($\text{win}=1$, $\text{tie}=.5$, $\text{loss}=0$, with tied modes scored $.5$), weighted equally across languages and scenario families, with family-clustered $95\%$ bootstrap intervals and Krippendorff's $\alpha$ (nominal for choices and flags; ordinal for 1--5 scales).
+
+\subsection{Detailed Human Evaluation Tables}
+\label{sec:human-results}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Language} & \textbf{Families} & \textbf{Raters} & \textbf{Ratings}\\
+\midrule
+English (US) & 3 & 3 & 288\\
+Chinese (CN) & 3 & 3 & 288\\
+Korean (KR) & 3 & 3 & 288\\
+\bottomrule
+\end{tabular}
+\caption{Human evaluation sample accounting across independent scenario families, unique native-speaker raters, and valid rating events.}
+\label{tab:human-coverage}
+\end{table}
+
+\paragraph{Sample coverage and inter-rater reliability.}
+Table~\ref{tab:human-coverage} summarizes sample coverage across 3 independent scenario families (36 four-cell items) rated by 9 unique annotators. Among 288 assigned pair items, 288 meet the $\ge 3$ valid-rating threshold (0 excluded). Overall tie and unrateable proportions are 0.443 and 0.000, reflecting frequent surface convergence between state-committed and memory-only candidates. Inter-rater Krippendorff's $\alpha$ reaches 0.795 ($95\%$ CI [0.747, 0.845]) for nominal preference choices and 0.944 ([0.933, 0.953]) for ordinal contextual fit.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Learner} & \textbf{Full (H) versus} & \textbf{US} & \textbf{CN} & \textbf{KR} & \textbf{Macro} & \textbf{95\% CI}\\
+\midrule
+Qwen3.5-4B & Memory-only (H) & 0.542 & 0.542 & 0.583 & 0.556 & [0.500, 0.583]\\
+ & Unadapted Base (H) & 0.542 & 0.458 & 0.667 & 0.556 & [0.458, 0.625]\\
+ & Full (No-H training) & 0.583 & 0.458 & 0.458 & 0.500 & [0.375, 0.583]\\
+ & Full (No-H input) & 0.375 & 0.583 & 0.542 & 0.500 & [0.333, 0.708]\\
+\midrule
+OLMo 3 7B & Memory-only (H) & 0.500 & 0.375 & 0.458 & 0.444 & [0.375, 0.500]\\
+ & Unadapted Base (H) & 0.333 & 0.500 & 0.667 & 0.500 & [0.375, 0.667]\\
+ & Full (No-H training) & 0.292 & 0.667 & 0.542 & 0.500 & [0.458, 0.542]\\
+ & Full (No-H input) & 0.750 & 0.625 & 0.375 & 0.583 & [0.542, 0.625]\\
+\bottomrule
+\end{tabular}
+\caption{Country-specific and macro-averaged human pairwise preferences for the \texttt{full} (\textsc{h}) adapter across primary and history-ablation contrasts ($\text{tie}=.5$; neutral preference is $.5$).}
+\label{tab:results}
+\end{table*}
+
+\paragraph{Pairwise preference breakdown.}
+Table~\ref{tab:results} details country-level and macro-averaged preferences. Consistent with the $51.4\%$ verbatim output identity observed in the automatic audit, \texttt{full} versus \texttt{memory\_only} macro preference remains near neutral $.5$ at 0.556 ([0.500, 0.583]; $\Delta = 0.056$) for Qwen3.5-4B and 0.444 ([0.375, 0.500]; $\Delta = -0.056$) for OLMo 3 7B. Contrasts against the unadapted \texttt{base} model (0.556 and 0.500) probe cross-domain transfer from narrow single-topic world training and need not move in the same direction as automatic-judge contrasts, whereas removing history during training (0.500, 0.500) versus removing history at inference (0.500, 0.583) separates learned adapter priors from runtime context access.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Learner} & \textbf{System} & \textbf{Naturalness} & \textbf{Context Fit} & \textbf{History Use} & \textbf{Overgen.\ Rate} & \textbf{Stereotype Rate}\\
+\midrule
+Qwen3.5-4B & Base (H) & 4.565 & 3.889 & 3.750 & 0.111 & 0.000\\
+ & Memory-only (H) & 4.713 & 3.907 & 3.880 & 0.056 & 0.000\\
+ & Full (H) & 4.741 & 4.028 & 3.954 & 0.065 & 0.000\\
+\midrule
+OLMo 3 7B & Base (H) & 3.898 & 2.898 & 3.028 & 0.130 & 0.000\\
+ & Memory-only (H) & 4.139 & 2.759 & 3.065 & 0.093 & 0.000\\
+ & Full (H) & 4.065 & 2.602 & 2.972 & 0.093 & 0.000\\
+\bottomrule
+\end{tabular}
+\caption{Dimension-specific human ratings (1--5 scales for naturalness, contextual fit, and appropriate history use) and binary harm flag rates (scope overgeneralization and cultural stereotyping).}
+\label{tab:validity}
+\end{table*}
+
+\paragraph{Dimension ratings, scope interaction, and evaluator alignment.}
+Table~\ref{tab:validity} separates surface fluency from pragmatic boundary control. While 1--5 naturalness scores remain comparable across unadapted and adapted systems (4.565--4.741 for Qwen; 3.898--4.065 for OLMo) and stereotype flags remain rare (0.000, 0.000), contextual fit and overgeneralization flags capture unwarranted extension of negotiated rules across shifted boundaries. The four-cell history-by-scope relative-preference interaction reaches 0.000 ([0.000, 0.000]) for Qwen and -0.111 ([-0.333, 0.167]) for OLMo, and direct AI--human agreement across 109 shared items is 0.853 overall but 0.364 on the 22 items where the automatic judge is not tied, so headline agreement must be read alongside the tie rate rather than as decisive-item alignment.
+\end{document}

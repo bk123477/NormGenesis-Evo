@@ -1,0 +1,15 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcc}\toprule
+Generator & Condition & Final mean & World range\\\midrule
+Qwen 4B & full & 0.698 & 0.453--0.895 \\
+Qwen 4B & memory only & 0.375 & 0.375--0.375 \\
+Qwen 4B & static & 0.375 & 0.375--0.375 \\
+Qwen 4B & shuffled history & 0.702 & 0.324--0.964 \\
+Qwen 4B & no interaction & 0.375 & 0.375--0.375 \\
+OLMo 7B & full & 0.901 & 0.694--1.000 \\
+OLMo 7B & memory only & 0.375 & 0.375--0.375 \\
+OLMo 7B & static & 0.375 & 0.375--0.375 \\
+OLMo 7B & shuffled history & 0.840 & 0.469--1.000 \\
+OLMo 7B & no interaction & 0.375 & 0.375--0.375 \\
+\bottomrule\end{tabular}
+\caption{Persistent acceptance after interaction, nine test worlds per row. All start at mean .375. Fixed-state controls remain .375 by construction. These are internal model reports, not correctness or independently assessed norm emergence.}\label{tab:state-summary}\end{table}

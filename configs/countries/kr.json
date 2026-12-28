@@ -1,0 +1,66 @@
+{
+  "country": "KR",
+  "language": "ko",
+  "evidence_status": "synthetic_fixture",
+  "scope_note": "Engineering examples only; no population or dialect validity.",
+  "cells": [
+    {
+      "id": "cell0",
+      "region": "capital-example",
+      "age": 25,
+      "repertoire": [
+        {
+          "language": "ko",
+          "register": "standard",
+          "examples": []
+        }
+      ],
+      "source_refs": [
+        "SYNTHETIC_FIXTURE"
+      ],
+      "weight": 1.0,
+      "belief_samples": {
+        "peer-meeting-address": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "cell1",
+      "region": "yeongnam-example",
+      "age": 55,
+      "repertoire": [
+        {
+          "language": "ko",
+          "register": "standard",
+          "examples": []
+        }
+      ],
+      "source_refs": [
+        "SYNTHETIC_FIXTURE"
+      ],
+      "weight": 1.0,
+      "belief_samples": {
+        "peer-meeting-address": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "address-train",
+      "family": "workplace-address",
+      "split": "train",
+      "scope": "peer-meeting-address",
+      "behavior": "informal_address",
+      "relationship": "new peer colleagues",
+      "context": "처음 만난 동료들이 프로젝트 회의에서 서로를 어떻게 부를지 이야기한다. 갈등이나 합의 여부는 정해져 있지 않다.",
+      "probe": "같은 동료와 새 손님이 함께하는 다음 회의에서 요청을 어떻게 시작할지 정한다."
+    }
+  ]
+}

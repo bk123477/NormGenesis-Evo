@@ -1,0 +1,28 @@
+{
+  "backend": "api",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "judge_model": "google/gemma-4-31b-it:free",
+  "base_url_env": "NGE_BASE_URL",
+  "api_key_env": "NGE_API_KEY",
+  "judge_base_url_env": "NGE_JUDGE_BASE_URL",
+  "judge_api_key_env": "NGE_JUDGE_API_KEY",
+  "seed": 42,
+  "condition": "evo",
+  "split": "train",
+  "rounds": 2,
+  "encounters_per_round": 1,
+  "max_turns": 4,
+  "agents_per_cell": 1,
+  "memory_events": 3,
+  "update_rate": 0.5,
+  "temperature": 0.7,
+  "max_tokens": 1024,
+  "max_calls": 1000,
+  "countries": [
+    "countries/us.json",
+    "countries/cn.json",
+    "countries/kr.json"
+  ],
+  "study_type": "constructed_vignette_pilot",
+  "free_only": true
+}

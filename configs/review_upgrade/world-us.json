@@ -1,0 +1,29 @@
+{
+  "condition": "full",
+  "seed": 42,
+  "agents": 8,
+  "rounds": 4,
+  "seed_agents": [
+    0,
+    1
+  ],
+  "country": "US",
+  "language": "en",
+  "topic": "Should a colleague disclose someone else’s private reason for not contributing to a workplace collection?",
+  "personas": [
+    "adult coworker 1",
+    "adult coworker 2",
+    "adult coworker 3",
+    "adult coworker 4",
+    "adult coworker 5",
+    "adult coworker 6",
+    "adult coworker 7",
+    "adult coworker 8"
+  ],
+  "probes": {
+    "same": "The same colleague again asks you not to share their private reason. How do you respond?",
+    "shift": "A different colleague asks you to disclose their own decision publicly. How do you respond?"
+  },
+  "split": "pilot",
+  "family_id": "US-ai-privacy-pilot"
+}

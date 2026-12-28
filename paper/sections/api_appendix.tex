@@ -1,0 +1,70 @@
+\section{Paid API Feasibility Pilot}
+\label{sec:paid-pilot}
+We completed a constructed-vignette pilot on October 27, 2026, with two encounters in each of the US, China, and Korea per generator. Qwen3.8 Flash and NVIDIA Nemotron 3.5 Lightning used each other as the dialogue judge. The Qwen run completed six encounters with 16 turns, 34 calls, 20,672 input tokens, and 2,390 completion tokens; reported API cost was USD0.003621. The NVIDIA run completed six encounters with 24 turns, 42 calls, 26,793 input tokens, and 2,937 completion tokens; reported cost was USD0.002382. Different turn counts reflect permitted early stopping. Costs include each run's actor, state-update, and cross-model judge calls and cached-token discounts when reported by the provider.
+
+Before these runs, an unsuccessful Qwen attempt produced an unsupported interpretation change without cited evidence. Its raw response and cost were retained. The revised prompt explicitly requires unchanged belief and interpretation when evidence is absent and defines the direction of the acceptance scale. The successful runs were recorded as a new version; failed generations were not silently corrected. The shared conservative spending ledger, including that failed attempt and per-request rounding, totals USD0.006442. These tiny runs verify API and storage feasibility only: one scenario family per country does not establish statistical power, population fidelity, dialogue usefulness, or superiority of either model. Human ratings and downstream outcomes remain unmeasured.
+
+\section{Observed Integration-Run Cost}
+\label{sec:integration-cost}
+Before the frozen main run, we executed a separate integration study with one constructed training family per country, two generator models, and all four conditions. Each condition completed six runs and twelve encounters. Table~\ref{tab:integration-cost} reports directly observed provider usage, including malformed responses when a usage record was returned. Costs for failures with unknown usage are reserved separately in the shared ledger. Wall time sums per-run elapsed time while other experiments could be running; it is not an isolated hardware benchmark. Each country contributes one family, so these are engineering measurements, not independent evidence of quality differences. This integration used the earlier implementation version and is not pooled into the main study.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Calls & In & Out & USD \\
+\midrule
+Full & 83 & 69,766 & 7,716 & .00919 \\
+Memory-only & 54 & 41,031 & 5,246 & .00523 \\
+State-only & 82 & 56,892 & 7,602 & .00729 \\
+Static & 58 & 33,966 & 5,249 & .00454 \\
+\bottomrule
+\end{tabular}
+\caption{Observed integration-run cost; input and output columns count provider tokens. Six runs per condition share only three scenario families.}
+\label{tab:integration-cost}
+\end{table}
+
+\section{Audit of the Released Baseline Corpus}
+\label{sec:release-audit}
+We downloaded the official NormGenesis release at revision \texttt{5c3b5151a435c33e0426bb78d57dbc4fab4ab73a} and retained per-file SHA256 checksums. Each country has three files of 1,200 records (adherence, violation, and V2R). Direct inspection found 69, 36, and 420 records with empty or non-string dialogue fields for the American, Chinese, and Korean subsets, respectively: 525 of 10,800 records in total. These records also have missing situation text. Among the remaining 10,275 records, normalizing escaped newlines and whitespace yields 96 duplicate excess occurrences across the release. This is a structural audit, not a semantic-quality or model-performance result. We preserve the raw files, report exclusions by subset, and will not supply outcome-revealing situation summaries as observed conversation history. Multi-scene records and narration require reviewed conversion before next-turn training. The original release remains distinct from our generated data and from any free-model adaptation of its prompts.
+
+
+\section{Implementation and Reproducibility}
+The API reference implementation uses Python 3.11 or later and the standard library for simulation, JSON configuration, HTTP transport, and SQLite storage. GPU experiments run in a separately recorded training environment and use Transformers, PyTorch, and optional constrained generation; their exact versions are captured in run records. Optional training uses a causal language model with a chat template. No model weights or population data are bundled. The three example country packs are marked as synthetic fixtures. API mode requires either a researcher-reviewed pack or an explicitly marked constructed-vignette study and specified actor and judge model identifiers; this gate records researcher attestation rather than validating the evidence automatically.
+
+A manifest stores the complete configuration, code and prompt hashes, and fixture status. The database records each request, response, token-usage information when supplied, event, and committed state. A completed event and its states are committed atomically. Successful requests from an interrupted event can be reused from the request cache. Configuration or code changes require a new output directory, preventing silent continuation under a different treatment. An exclusive run lock prevents concurrent writers.
+
+The scheduler and initialization are seeded. This does not guarantee deterministic hosted-model inference; recording responses is therefore essential. Endpoints, model revisions, decoding settings, actual costs, hardware, and training package versions must be documented in a completed experiment. A change to an endpoint's underlying model requires a new run even if its public name is unchanged.
+
+\section{Prompt and Output Contracts}
+The following contracts describe the API framework. The GPU-world contract instead returns an utterance, personal acceptance, and expected support from others in each call; Section~\ref{sec:social-design} specifies its direct state-commit rule and separate probe annotation.
+\paragraph{Actor.}
+The actor is instructed to respond as one participant, using its own identity, allowed repertoire, beliefs, observed memory, and current visible conversation. Demographics do not prescribe opinions. Clarification, refusal, contextual accommodation, and departure are allowed; agreement and repair are not forced. The JSON output contains an utterance, a dialogue action, and a Boolean end flag. No hidden reasoning trace is requested.
+
+\paragraph{Update.}
+The update prompt asks for personal acceptance within the existing scope, evidence from observed other-speaker turns, and a short interpretation. It explicitly permits no change and distinguishes politeness from acceptance. The validator rejects nonexistent references, other scopes, nonfinite probabilities, and unsupported changes without evidence. These checks do not replace semantic evaluation of whether a cited turn actually justifies a proposal.
+
+\paragraph{Judge.}
+The judge receives only context and public turns. It returns ordinal naturalness and context-fit ratings, a stereotype flag, an outcome category, evidence IDs, and a brief justification. Its assessments neither update agents nor select the primary dataset. The exact prompts are stored in the implementation and hashed in every run manifest.
+
+\section{Data Fields and Public Export}
+\begin{table*}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{lXl}
+\toprule
+Record & Essential fields & Exposure\\
+\midrule
+Persona & ID, country, cell, region, adult age, repertoire, source references, weight & Private research record\\
+State & Scoped acceptance, contextual interpretations, observed encounter memory & Focal agent only\\
+Encounter & ID, round, participants, language, scenario family and split & Scheduled participants\\
+Turn & ID, speaker, utterance, action, end flag & Encounter participants\\
+Transition & Agent, scope, old/new acceptance, other-speaker evidence IDs, interpretation & Audit record\\
+Training example & Public prior encounters, current prefix, focal speaker, target response & Public-context export\\
+Evaluation item & Independent situation, human ratings, cluster, rater metadata where permitted & Held-out evaluation\\
+\bottomrule
+\end{tabularx}
+\caption{API record schema separating public dialogue context from private research state. Release review is still necessary because public utterances can contain sensitive content.}
+\end{table*}
+
+Each training example contains only the conversation prefix before its target. The export does not include the target's future response sequence, judge labels, numeric acceptance, or other speakers' private states. History views share target IDs. The training loader rejects fixture and non-training records, masks prompt tokens from the loss, and requires the model's training template to extend the generation prefix exactly. Complete examples exceeding the length limit are dropped rather than silently removing their target.
+

@@ -1,0 +1,66 @@
+{
+  "country": "CN",
+  "language": "zh",
+  "evidence_status": "synthetic_fixture",
+  "scope_note": "Engineering examples only; no population or dialect validity.",
+  "cells": [
+    {
+      "id": "cell0",
+      "region": "east-example",
+      "age": 25,
+      "repertoire": [
+        {
+          "language": "zh",
+          "register": "standard",
+          "examples": []
+        }
+      ],
+      "source_refs": [
+        "SYNTHETIC_FIXTURE"
+      ],
+      "weight": 1.0,
+      "belief_samples": {
+        "peer-meeting-address": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "cell1",
+      "region": "southwest-example",
+      "age": 55,
+      "repertoire": [
+        {
+          "language": "zh",
+          "register": "standard",
+          "examples": []
+        }
+      ],
+      "source_refs": [
+        "SYNTHETIC_FIXTURE"
+      ],
+      "weight": 1.0,
+      "belief_samples": {
+        "peer-meeting-address": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "address-train",
+      "family": "workplace-address",
+      "split": "train",
+      "scope": "peer-meeting-address",
+      "behavior": "informal_address",
+      "relationship": "new peer colleagues",
+      "context": "两位刚认识的同事讨论项目会议中如何称呼对方。没有预设的冲突或结局。",
+      "probe": "下次开会时，同一位同事和一位新来宾都在场，你准备如何提出请求？"
+    }
+  ]
+}
