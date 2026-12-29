@@ -241,15 +241,15 @@ GPU 월드 연구는 분할당 하나의 주제를 사용하며, 자동 전이 �
 - Ashery, A. F., Aiello, L. M., & Baronchelli, A. (2025). Emergent social conventions and collective bias in LLM populations. *Science Advances*, 11:eadu9368.
 - Baek, C., Arya, D., Kim, E., Song, G., Han, G., Yang, H., Eun, H., Kim, J., Park, J., Wee, J., Hong, M., Park, M., Kim, M., Kang, M., Kim, S., Kim, S., Lee, S., Lee, S., Jo, S., & 24 others. (2026). A.X K2 technical report. *arXiv preprint arXiv:2608.30181*.
 - Chang, W. Y., & Chen, Y.-N. (2026). When users don't ask: Benchmarking context-driven memory retrieval in conversational agents. *Findings of EMNLP 2026*, 27273–27293.
-- Dong, Y., Ruan, C. F., Cai, Y., Lai, R., Xu, Z., Zhao, Y., & Chen, T. (2025). XGrammar: Flexible and efficient structured generation engine for large language models. *Proceedings of Machine Learning and Systems*, 7.
+- Dong, Y., Ruan, C. F., Cai, Y., Lai, R., Xu, Z., Zhao, Y., & Chen, T. (2025). XGrammar: Flexible and efficient structured generation engine for large language models. *Proceedings of the 8th MLSys Conference (MLSys 2025)*.
 - Forbes, M., Hwang, J. D., Shwartz, V., Sap, M., & Choi, Y. (2020). Social chemistry 101: Learning to reason about social and moral norms. *EMNLP 2020*, 653–670.
 - Gemma Team. (2026). Gemma 4 technical report. *arXiv preprint arXiv:2607.02770*.
 - Hong, M., Choi, J., & Kim, J. (2025). NormGenesis: Multicultural dialogue generation via exemplar-guided social norm modeling and violation recovery. *EMNLP 2025*, 33793–33831.
-- Hu, Y., Long, Z., Guo, J., Sui, X., Fu, X., Zhao, W., Zhao, Y., & Qin, B. (2026). OP-Bench: Benchmarking over-personalization for memory-augmented personalized conversational agents. *EMNLP 2026*.
+- Hu, Y., Long, Z., Guo, J., Sui, X., Fu, X., Zhao, W., Zhao, Y., & Qin, B. (2026). OP-Bench: Benchmarking over-personalization for memory-augmented personalized conversational agents. *EMNLP 2026*, 26770–26827.
 - Hua, Y., Qu, L., & Haffari, G. (2024). Assistive large language model agents for socially-aware negotiation dialogues. *Findings of EMNLP 2024*, 8047–8074.
 - Kim, H., Hessel, J., Jiang, L., West, P., Lu, X., Yu, Y., Zhou, P., Bras, R., Alikhani, M., Kim, G., Sap, M., & Choi, Y. (2023). SODA: Million-scale dialogue distillation with social commonsense contextualization. *EMNLP 2023*, 12930–12949.
-- Lee, S., Zhang, W., Yow, W. Q., & Deng, Y. (2026). CC-Mediation: Evaluating large language models for cross-cultural conflict mediation. *Findings of EMNLP 2026*.
-- LG AI Research. (2026). EXAONE 4.5 technical report: LG's first open-weight vision-language model for industrial intelligence. *arXiv preprint arXiv:2604.08644*.
+- Lee, S., Zhang, W., Yow, W. Q., & Deng, Y. (2026). CC-Mediation: Evaluating large language models for cross-cultural conflict mediation. *Findings of EMNLP 2026*, 35662–35689.
+- LG AI Research. (2026). EXAONE 4.5 technical report. *arXiv preprint arXiv:2604.08644*.
 - Li, O., Subramanian, M., Saakyan, A., CH-Wang, S., & Muresan, S. (2023). NormDial: A comparable bilingual synthetic dialog dataset for modeling social norm adherence and violation. *EMNLP 2023*, 15732–15744.
 - Li, Y., Guo, W., Zhang, L., Xu, R., Huang, M., Liu, H., Xu, L., Xu, Y., & Liu, J. (2026). Locomo-plus: Beyond-factual cognitive memory evaluation framework for LLM agents. *ACL 2026*, 25085–25100.
 - Luo, H., & Laban, G. (2026). SPASM: Stable persona-driven agent simulation for multi-turn dialogue generation. *arXiv preprint arXiv:2604.09212* (Accepted to Findings of ACL 2026).
@@ -262,7 +262,7 @@ GPU 월드 연구는 분할당 하나의 주제를 사용하며, 자동 전이 �
 - Qwen Team. (2026b). Qwen3.8-Flash-Next: A new architecture, towards ultimate cost-efficiency. `https://qwen.ai/blog?id=qwen3.8-flash-next`
 - Rao, A., Yerukola, A., Shah, V., Reinecke, K., & Sap, M. (2025). NormAd: A framework for measuring the cultural adaptability of large language models. *NAACL 2025*, 2373–2403.
 - Ren, S., Cui, Z., Song, R., Wang, Z., & Hu, S. (2024). Emergence of social norms in generative agent societies: Principles and architecture. *IJCAI 2024*, 7895–7903.
-- Sahu, P., Som, A., Divakaran, A., & Vergyri, D. (2025). Minds: A cross-cultural dialogue corpus for social norm classification and adherence detection. *Proceedings of the 14th IJCNLP and 4th AACL*.
+- Sahu, P., Som, A., Divakaran, A., & Vergyri, D. (2025). MINDS: A cross-cultural dialogue corpus for social norm classification and adherence detection. *Proceedings of the 14th IJCNLP and 4th AACL*, 2039–2052.
 - Samanta, K., Shohan, F. T., Trabelsi, A., & Khoury, R. (2026). Simple agents, biased judges: Efficient multi-party dialogue generation & the evaluation gap. *ACL 2026*, 43326–43345.
 - Wang, Y., Lucas, G., Becerik-Gerber, B., & Ustun, V. (2025). Implicit behavioral alignment of language agents in high-stakes crowd simulations. *EMNLP 2025*, 30681–30698.
 - Winiarek, M., Bilski, M., & Jacniacki, M. (2026). Losona: A benchmark for local social norm adaptation in group conversations. *Preprint*, arXiv:2606.14600.
