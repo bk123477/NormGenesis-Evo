@@ -259,7 +259,7 @@ Table~\ref{tab:human-main} summarizes blinded native-speaker evaluations across 
 Full vs.\ Memory-only pref. & 0.556 & 0.444 \\
 Full vs.\ Base (H) pref. & 0.556 & 0.500 \\
 Full (H vs.\ No-H input) pref. & 0.500 & 0.583 \\
-Scope $2\times 2$ interaction $\Delta$ & 0.000 & -0.111 \\
+Scope $2\times 2$ interaction $\Delta$ & 0.000 & $-0.111$ \\
 Full Context Fit / History Use & 4.028 / 3.954 & 2.602 / 2.972 \\
 Base / Full Overgen.\ flag rate & 0.111 / 0.065 & 0.130 / 0.093 \\
 \bottomrule
@@ -268,7 +268,7 @@ Base / Full Overgen.\ flag rate & 0.111 / 0.065 & 0.130 / 0.093 \\
 \label{tab:human-main}
 \end{table}
 
-Second, decomposing $2\times 2$ ratings (0.000, -0.111) separates scope adherence from boundary violations in dimension scores rather than preference alone: overgeneralization flags concentrate under scope shifts at 0.065 (Qwen) and 0.093 (OLMo), not exceeding \texttt{base} (0.111, 0.130; \texttt{Full} vs.\ \texttt{Base}: 0.556, 0.500), while history-input preference (0.500, 0.583) and history-use scores (3.954, 2.972) show no \texttt{full}-adapter advantage in \texttt{negotiated-same} contexts. Third, naturalness remains high (4.741, 4.065) with zero stereotyping (0.000), whereas context fit (4.028, 2.602) penalizes mechanical rule extension; AI--human exact agreement is 0.853 across 109 shared items but only 0.364 on 22 non-tie items, indicating tie-inflated alignment.
+Second, decomposing $2\times 2$ ratings (0.000, $-0.111$) separates scope adherence from boundary violations in dimension scores rather than preference alone: overgeneralization flags concentrate under scope shifts at 0.065 (Qwen) and 0.093 (OLMo), not exceeding \texttt{base} (0.111, 0.130; \texttt{Full} vs.\ \texttt{Base}: 0.556, 0.500), while history-input preference (0.500, 0.583) and history-use scores (3.954, 2.972) show no \texttt{full}-adapter advantage in \texttt{negotiated-same} contexts. Third, naturalness remains high (4.741, 4.065) with zero stereotyping (0.000), whereas context fit (4.028, 2.602) penalizes mechanical rule extension; AI--human exact agreement is 0.853 across 109 shared items but only 0.364 on 22 non-tie items, indicating tie-inflated alignment.
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
@@ -878,5 +878,5 @@ OLMo 3 7B & Base (H) & 3.898 & 2.898 & 3.028 & 0.130 & 0.000\\
 \end{table*}
 
 \paragraph{Dimension ratings, scope interaction, and evaluator alignment.}
-Table~\ref{tab:validity} separates surface fluency from pragmatic boundary control. While 1--5 naturalness scores remain comparable across unadapted and adapted systems (4.565--4.741 for Qwen; 3.898--4.065 for OLMo) and stereotype flags remain rare (0.000, 0.000), contextual fit and overgeneralization flags capture unwarranted extension of negotiated rules across shifted boundaries. The four-cell history-by-scope relative-preference interaction reaches 0.000 ([0.000, 0.000]) for Qwen and -0.111 ([-0.333, 0.167]) for OLMo, and direct AI--human agreement across 109 shared items is 0.853 overall but 0.364 on the 22 items where the automatic judge is not tied, so headline agreement must be read alongside the tie rate rather than as decisive-item alignment.
+Table~\ref{tab:validity} separates surface fluency from pragmatic boundary control. While 1--5 naturalness scores remain comparable across unadapted and adapted systems (4.565--4.741 for Qwen; 3.898--4.065 for OLMo) and stereotype flags remain rare (0.000, 0.000), contextual fit and overgeneralization flags capture unwarranted extension of negotiated rules across shifted boundaries. The four-cell history-by-scope relative-preference interaction reaches 0.000 ([0.000, 0.000]) for Qwen and $-0.111$ ($[-0.333, 0.167]$) for OLMo, and direct AI--human agreement across 109 shared items is 0.853 overall but 0.364 on the 22 items where the automatic judge is not tied, so headline agreement must be read alongside the tie rate rather than as decisive-item alignment.
 \end{document}

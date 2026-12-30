@@ -259,7 +259,7 @@ Table~\ref{tab:human-main} summarizes blinded native-speaker evaluations across 
 Full vs.\ Memory-only pref. & 0.556 & 0.444 \\
 Full vs.\ Base (H) pref. & 0.556 & 0.500 \\
 Full (H vs.\ No-H input) pref. & 0.500 & 0.583 \\
-Scope $2\times 2$ interaction $\Delta$ & 0.000 & -0.111 \\
+Scope $2\times 2$ interaction $\Delta$ & 0.000 & $-0.111$ \\
 Full Context Fit / History Use & 4.028 / 3.954 & 2.602 / 2.972 \\
 Base / Full Overgen.\ flag rate & 0.111 / 0.065 & 0.130 / 0.093 \\
 \bottomrule
@@ -268,7 +268,7 @@ Base / Full Overgen.\ flag rate & 0.111 / 0.065 & 0.130 / 0.093 \\
 \label{tab:human-main}
 \end{table}
 
-Second, decomposing $2\times 2$ ratings (0.000, -0.111) separates scope adherence from boundary violations in dimension scores rather than preference alone: overgeneralization flags concentrate under scope shifts at 0.065 (Qwen) and 0.093 (OLMo), not exceeding \texttt{base} (0.111, 0.130; \texttt{Full} vs.\ \texttt{Base}: 0.556, 0.500), while history-input preference (0.500, 0.583) and history-use scores (3.954, 2.972) show no \texttt{full}-adapter advantage in \texttt{negotiated-same} contexts. Third, naturalness remains high (4.741, 4.065) with zero stereotyping (0.000), whereas context fit (4.028, 2.602) penalizes mechanical rule extension; AI--human exact agreement is 0.853 across 109 shared items but only 0.364 on 22 non-tie items, indicating tie-inflated alignment.
+Second, decomposing $2\times 2$ ratings (0.000, $-0.111$) separates scope adherence from boundary violations in dimension scores rather than preference alone: overgeneralization flags concentrate under scope shifts at 0.065 (Qwen) and 0.093 (OLMo), not exceeding \texttt{base} (0.111, 0.130; \texttt{Full} vs.\ \texttt{Base}: 0.556, 0.500), while history-input preference (0.500, 0.583) and history-use scores (3.954, 2.972) show no \texttt{full}-adapter advantage in \texttt{negotiated-same} contexts. Third, naturalness remains high (4.741, 4.065) with zero stereotyping (0.000), whereas context fit (4.028, 2.602) penalizes mechanical rule extension; AI--human exact agreement is 0.853 across 109 shared items but only 0.364 on 22 non-tie items, indicating tie-inflated alignment.
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
@@ -468,12 +468,14 @@ Viet~Thanh Pham, Lizhen Qu, Thuy-Trang Vu, Gholamreza Haffari, and Dinh Phung.
 \bibitem[{{Qwen Team}(2026a)}]{qwen2026qwen35}
 {Qwen Team}. 2026a.
 \newblock \href {https://qwen.ai/blog?id=qwen3.5} {{Qwen3.5}}.
+\newblock Qwen Technical Blog.
 
 \bibitem[{{Qwen Team}(2026b)}]{qwen2026qwen38flash}
 {Qwen Team}. 2026b.
 \newblock \href {https://qwen.ai/blog?id=qwen3.8-flash-next}
   {{Qwen3.8-Flash-Next}: A new architecture, towards ultimate
   cost-efficiency}.
+\newblock Qwen Technical Blog.
 
 \bibitem[{Rao et~al.(2025)Rao, Yerukola, Shah, Reinecke, and
   Sap}]{rao-etal-2025-normad}
@@ -500,9 +502,8 @@ Pritish Sahu, Anirudh Som, Ajay Divakaran, and Dimitra Vergyri. 2025.
 \newblock \href {https://aclanthology.org/2025.findings-ijcnlp.128/} {{MINDS}: A
   cross-cultural dialogue corpus for social norm classification and adherence
   detection}.
-\newblock In \emph{Proceedings of the 14th International Joint Conference on
-  Natural Language Processing and the 4th Conference of the Asia-Pacific
-  Chapter of the Association for Computational Linguistics}, pages 2039--2052.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  IJCNLP-AACL 2025}, pages 2039--2052.
 
 \bibitem[{Samanta et~al.(2026)Samanta, Shohan, Trabelsi, and
   Khoury}]{samanta-etal-2026-simple}
@@ -728,9 +729,9 @@ SODA & Norm & 0.211 & 0.342 & 0.342 & 0.289 & -- & -- \\
 % --- inlined from sections/api_appendix.tex ---
 \section{Paid API Feasibility Pilot}
 \label{sec:paid-pilot}
-We completed a constructed-vignette pilot on October 27, 2026, with two encounters in each of the US, China, and Korea per generator. Qwen3.8 Flash and NVIDIA Nemotron 3.5 Lightning used each other as the dialogue judge. The Qwen run completed six encounters with 16 turns, 34 calls, 20,672 input tokens, and 2,390 completion tokens; reported API cost was USD0.003621. The NVIDIA run completed six encounters with 24 turns, 42 calls, 26,793 input tokens, and 2,937 completion tokens; reported cost was USD0.002382. Different turn counts reflect permitted early stopping. Costs include each run's actor, state-update, and cross-model judge calls and cached-token discounts when reported by the provider.
+We completed a constructed-vignette pilot on October 27, 2026, with two encounters in each of the US, China, and Korea per generator. Qwen3.8 Flash and NVIDIA Nemotron 3.5 Lightning used each other as the dialogue judge. The Qwen run completed six encounters with 16 turns, 34 calls, 20,672 input tokens, and 2,390 completion tokens; reported API cost was USD 0.003621. The NVIDIA run completed six encounters with 24 turns, 42 calls, 26,793 input tokens, and 2,937 completion tokens; reported cost was USD 0.002382. Different turn counts reflect permitted early stopping. Costs include each run's actor, state-update, and cross-model judge calls and cached-token discounts when reported by the provider.
 
-Before these runs, an unsuccessful Qwen attempt produced an unsupported interpretation change without cited evidence. Its raw response and cost were retained. The revised prompt explicitly requires unchanged belief and interpretation when evidence is absent and defines the direction of the acceptance scale. The successful runs were recorded as a new version; failed generations were not silently corrected. The shared conservative spending ledger, including that failed attempt and per-request rounding, totals USD0.006442. These tiny runs verify API and storage feasibility only: one scenario family per country does not establish statistical power, population fidelity, dialogue usefulness, or superiority of either model. Human ratings and downstream outcomes were not measured for this feasibility pilot.
+Before these runs, an unsuccessful Qwen attempt produced an unsupported interpretation change without cited evidence. Its raw response and cost were retained. The revised prompt explicitly requires unchanged belief and interpretation when evidence is absent and defines the direction of the acceptance scale. The successful runs were recorded as a new version; failed generations were not silently corrected. The shared conservative spending ledger, including that failed attempt and per-request rounding, totals USD 0.006442. These tiny runs verify API and storage feasibility only: one scenario family per country does not establish statistical power, population fidelity, dialogue usefulness, or superiority of either model. Human ratings and downstream outcomes were not measured for this feasibility pilot.
 
 \section{Observed Integration-Run Cost}
 \label{sec:integration-cost}
@@ -878,5 +879,5 @@ OLMo 3 7B & Base (H) & 3.898 & 2.898 & 3.028 & 0.130 & 0.000\\
 \end{table*}
 
 \paragraph{Dimension ratings, scope interaction, and evaluator alignment.}
-Table~\ref{tab:validity} separates surface fluency from pragmatic boundary control. While 1--5 naturalness scores remain comparable across unadapted and adapted systems (4.565--4.741 for Qwen; 3.898--4.065 for OLMo) and stereotype flags remain rare (0.000, 0.000), contextual fit and overgeneralization flags capture unwarranted extension of negotiated rules across shifted boundaries. The four-cell history-by-scope relative-preference interaction reaches 0.000 ([0.000, 0.000]) for Qwen and -0.111 ([-0.333, 0.167]) for OLMo, and direct AI--human agreement across 109 shared items is 0.853 overall but 0.364 on the 22 items where the automatic judge is not tied, so headline agreement must be read alongside the tie rate rather than as decisive-item alignment.
+Table~\ref{tab:validity} separates surface fluency from pragmatic boundary control. While 1--5 naturalness scores remain comparable across unadapted and adapted systems (4.565--4.741 for Qwen; 3.898--4.065 for OLMo) and stereotype flags remain rare (0.000, 0.000), contextual fit and overgeneralization flags capture unwarranted extension of negotiated rules across shifted boundaries. The four-cell history-by-scope relative-preference interaction reaches 0.000 ([0.000, 0.000]) for Qwen and $-0.111$ ($[-0.333, 0.167]$) for OLMo, and direct AI--human agreement across 109 shared items is 0.853 overall but 0.364 on the 22 items where the automatic judge is not tied, so headline agreement must be read alongside the tie rate rather than as decisive-item alignment.
 \end{document}
