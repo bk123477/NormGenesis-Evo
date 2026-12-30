@@ -1,9 +1,11 @@
 # NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-GitHub%20Pages-111111?style=flat-square)](https://bk123477.github.io/NormGenesis-Evo/)
-[![Paper](https://img.shields.io/badge/Paper-Under%20Review-5c5c5c?style=flat-square)](#)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.44300-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.44300)
+[![PDF](https://img.shields.io/badge/Paper-PDF-2563eb?style=flat-square)](https://arxiv.org/pdf/2612.44300)
 
 > **Project Page:** https://bk123477.github.io/NormGenesis-Evo/  
+> **arXiv Preprint:** https://arxiv.org/abs/2612.44300  
 > **Author:** Minki Hong (Independent Researcher)
 
 ---
@@ -53,13 +55,14 @@ Requires Python 3.11+. Large experiment outputs (`outputs/`) are archived extern
 
 ## Citation
 
-This work is currently under review.
+If you find this work useful, please cite our arXiv preprint:
 
 ```bibtex
-@misc{hong2026normgenesisevo,
+@article{hong2026normgenesisevo,
   title={NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?},
   author={Minki Hong},
+  journal={arXiv preprint arXiv:2612.44300},
   year={2026},
-  note={Under review. Project page: https://bk123477.github.io/NormGenesis-Evo/}
+  url={https://arxiv.org/abs/2612.44300}
 }
 ```
